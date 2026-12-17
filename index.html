@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dieta y entreno</title>
-<meta name="theme-color" content="#6d1f2c">
+<meta name="theme-color" content="#f6f1ea">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Dieta y entreno">
@@ -12,36 +12,53 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
 <style>
-:root{--bg:#f7ecdc;--card:#fffaf1;--ink:#33241c;--mut:#7a6558;--wine:#6d1f2c;--wine2:#8a2b3a;--terra:#c05f3c;--olive:#5d6636;--gold:#b07d2b;--line:#e7d8c3;--ok:#4c7a3f;--bad:#b3261e;--rose:#d98a94;--radius:22px}
+:root{--bg:#f6f1ea;--card:#fffdf9;--ink:#2e211b;--mut:#8a7a6e;--wine:#6d1f2c;--wine2:#8a2b3a;--terra:#b4654a;--olive:#6b7248;--gold:#b07d2b;--line:#eadfd2;--soft:#f3e9dc;--ok:#5c7a4a;--bad:#b3261e;--rose:#d98a94;--radius:28px;--serif:Georgia,"Times New Roman",Times,serif}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#f3e2cb,var(--bg) 260px);color:var(--ink);padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-header{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,#571826,var(--wine2) 60%,var(--terra));color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 14px;box-shadow:0 4px 18px rgba(87,24,38,.25)}
-header h1{margin:0;font-size:24px}header p{margin:3px 0 0;opacity:.9;font-size:14px;text-transform:capitalize}
-main{max-width:780px;margin:0 auto;padding:16px 14px 28px}.view{display:none}.view.active{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:0 0 14px;box-shadow:0 3px 14px rgba(80,50,20,.08)}
-.card.hero{background:linear-gradient(140deg,#fff6e8,#f9e3d3);border-color:#e8c9a8}
-.card.wine{background:linear-gradient(140deg,var(--wine),var(--wine2));color:#fff;border:0}
-.card.wine .mut{color:#f3d9dc}
-.card h2{margin:0 0 10px;font-size:19px}.card h3{margin:14px 0 8px;font-size:16px}
-.mut{color:var(--mut);font-size:14px}.small{font-size:13px}.big{font-size:40px;font-weight:800;line-height:1.05}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(98px + env(safe-area-inset-bottom))}
+main{max-width:720px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 16px 32px}
+.view{display:none}.view.active{display:block}
+.greet{font-family:var(--serif);font-size:40px;line-height:1.12;font-weight:600;letter-spacing:-.5px;margin:4px 0 6px}
+.pagetitle{font-family:var(--serif);font-size:36px;line-height:1.12;font-weight:600;letter-spacing:-.5px;margin:4px 0 6px}
+.dateLine{color:var(--mut);font-size:17px;margin:0 0 20px}
+.card{background:var(--card);border:1px solid #eee3d6;border-radius:var(--radius);padding:22px;margin:0 0 16px;box-shadow:0 2px 10px rgba(90,60,30,.04)}
+.card.hero,.card.wine{background:var(--card);color:var(--ink)}
+.card h2{font-family:var(--serif);font-size:26px;font-weight:600;margin:0 0 12px;letter-spacing:-.3px}
+.card h3{font-size:16px;margin:16px 0 8px}
+.cardhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.cardhead h2{margin:0}
+.pilllink{background:var(--soft);border-color:transparent;color:var(--wine);padding:9px 16px;font-size:15px;flex:none}
+.innerbox{background:#f7f0e6;border-radius:22px;padding:18px;margin-top:18px}
+.innerbox p{font-size:17px;line-height:1.45;margin:0 0 14px}
+.stackbtns{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.mut{color:var(--mut);font-size:15px}.small{font-size:13px}
+.big{font-family:var(--serif);font-size:38px;font-weight:600;line-height:1.1}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.spread{justify-content:space-between}.grow{flex:1;min-width:0}
-button,.btn{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:10px 14px;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px;justify-content:center}
-button.primary{background:var(--wine);border-color:var(--wine);color:#fff}button.olive{background:var(--olive);border-color:var(--olive);color:#fff}
-button.terra{background:var(--terra);border-color:var(--terra);color:#fff}
-button.danger{color:var(--bad)}button.smallb{padding:7px 11px;font-size:13px;min-height:38px}button:disabled{opacity:.5}
+button,.btn{appearance:none;border:1px solid var(--line);background:#fffdf9;color:var(--ink);border-radius:999px;padding:11px 18px;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px;justify-content:center;font-family:inherit}
+button.primary,button.terra{background:var(--wine);border-color:var(--wine);color:#fff}
+button.olive{background:var(--olive);border-color:var(--olive);color:#fff}
+button.danger{color:var(--bad)}button.smallb{padding:8px 14px;font-size:14px;min-height:40px}button:disabled{opacity:.5}
 button svg,.btn svg{width:18px;height:18px;flex:none}
-input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff;color:var(--ink);max-width:100%}
-input[type=number]{width:86px}textarea{width:100%;min-height:130px}label{font-size:13px;color:var(--mut);display:block;margin:0 0 4px}
+input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:14px;padding:11px;background:#fff;color:var(--ink);max-width:100%}
+input[type=number]{width:86px}textarea{width:100%;min-height:130px}
+label{font-size:13px;color:var(--mut);display:block;margin:0 0 4px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-@media(max-width:520px){.grid4{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr 1fr}}
-.bar{height:10px;background:#eee0cb;border-radius:99px;overflow:hidden;margin:6px 0 12px}.bar i{display:block;height:100%;background:var(--olive);border-radius:99px;max-width:100%;transition:width .3s}
-.bar.p i{background:var(--wine2)}.bar.hc i{background:var(--gold)}.bar.g i{background:#8a6d4f}.bar.terra i{background:var(--terra)}
-.ringwrap{position:relative;width:132px;height:132px;flex:none}.ringwrap svg{transform:rotate(-90deg)}
-.ringwrap .ringtxt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.ringtxt b{font-size:26px;line-height:1}.ringtxt span{font-size:11px;color:var(--mut)}
-.meal{border:1px solid var(--line);border-radius:18px;padding:12px;margin:10px 0;background:#fff}
-.meal.done{border-color:var(--olive);background:#f4f7ec}
-.entry{display:grid;grid-template-columns:46px 1fr auto;gap:10px;align-items:center;padding:10px;border:1px solid #f0e2cc;border-radius:16px;margin:8px 0;background:var(--card)}
+@media(max-width:520px){.grid4{grid-template-columns:repeat(2,1fr)}}
+.bar{height:7px;background:#efe4d6;border-radius:99px;overflow:hidden;margin:7px 0 16px}
+.bar i{display:block;height:100%;background:var(--olive);border-radius:99px;max-width:100%;transition:width .3s}
+.bar.p i{background:var(--wine2)}.bar.hc i{background:#c49a5c}.bar.g i{background:#a98a6d}.bar.terra i{background:var(--terra)}
+.macrorow{font-size:16px}.macrorow .mut{font-size:16px}
+.ringwrap{position:relative;width:150px;height:150px;flex:none}
+.ringwrap svg{transform:rotate(-90deg)}
+.ringwrap .ringtxt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 14px}
+.ringtxt b{font-family:var(--serif);font-size:38px;font-weight:600;line-height:1.05}
+.ringtxt span{font-size:13px;color:var(--mut)}
+.dietflex{display:flex;gap:18px;align-items:center;margin:18px 0 6px}
+.dietflex .grow p{font-size:17px;line-height:1.45;color:var(--mut);margin:8px 0 0}
+.dietflex .grow p strong{color:var(--ink);font-size:20px}
+@media(max-width:430px){.ringwrap{width:132px;height:132px}.ringwrap svg{width:132px;height:132px}.ringtxt b{font-size:32px}.greet{font-size:34px}.card{padding:20px}}
+.meal{border:1px solid var(--line);border-radius:22px;padding:16px;margin:12px 0;background:#fff}
+.meal.done{border-color:#cdd6b8;background:#f7f9f0}
+.entry{display:grid;grid-template-columns:46px 1fr auto;gap:10px;align-items:center;padding:12px;border:1px solid #f0e6d8;border-radius:18px;margin:8px 0;background:#fdf8f1}
 .entry.eaten{opacity:.78}.entry.eaten .nm strong{text-decoration:line-through;text-decoration-color:var(--terra)}
 .checkbtn{width:44px;height:44px;border-radius:50%;padding:0;border:2px solid var(--terra);background:#fff;color:transparent}
 .checkbtn.on{background:var(--olive);border-color:var(--olive);color:#fff}
@@ -49,55 +66,60 @@ input[type=number]{width:86px}textarea{width:100%;min-height:130px}label{font-si
 .entry input{width:68px;padding:8px 6px}
 .delbtn{background:#fbe9e7;border-color:#f0c4bf;color:var(--bad);min-width:44px;min-height:44px;padding:8px;border-radius:14px}
 .kcal{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,250,241,.97);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
-nav button{border:0;background:transparent;border-radius:16px;padding:8px 2px;color:var(--mut);flex-direction:column;gap:2px;font-size:12px}
-nav button svg{width:22px;height:22px}nav button.active{background:var(--wine);color:#fff}
-.chips{display:flex;gap:8px;flex-wrap:wrap}.chip.active{background:var(--olive);color:#fff;border-color:var(--olive)}
-.chip.sel{background:var(--terra);color:#fff;border-color:var(--terra)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,251,245,.97);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+nav button{border:0;background:transparent;border-radius:18px;padding:8px 2px;color:var(--mut);flex-direction:column;gap:3px;font-size:12px;font-weight:600}
+nav button svg{width:23px;height:23px}nav button.active{background:#f1e6da;color:var(--wine)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip.active{background:var(--wine);color:#fff;border-color:var(--wine)}
+.chip.sel{background:var(--wine2);color:#fff;border-color:var(--wine2)}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}
 .setrow{display:grid;grid-template-columns:30px 1fr 1fr 64px 40px 36px;gap:6px;align-items:center;margin:6px 0}.setrow input{width:100%;padding:8px 6px}
 .setrow input[type=checkbox]{width:26px;height:26px;accent-color:var(--olive)}
 @media(max-width:520px){.setrow{grid-template-columns:24px 1fr 1fr 56px 36px 32px}.entry{grid-template-columns:46px 1fr}.entry .ctl{grid-column:2;justify-content:flex-start}}
-.ex{border:1px solid var(--line);border-radius:18px;padding:14px;margin:12px 0;background:#fff}.ex h3{margin:0 0 4px}
-.exhead{display:flex;gap:12px;align-items:flex-start}.exnum{width:38px;height:38px;border-radius:50%;background:var(--wine);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
-dialog{border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);max-width:min(680px,94vw);width:680px;padding:18px}dialog::backdrop{background:rgba(40,20,10,.45)}
-.fooditem{display:flex;gap:8px;align-items:center;width:100%;text-align:left;border-radius:14px;margin:6px 0}
+.ex{border:1px solid var(--line);border-radius:22px;padding:16px;margin:12px 0;background:#fff}
+.ex h3{font-family:var(--serif);font-size:19px;font-weight:600;margin:0 0 4px}
+.exhead{display:flex;gap:12px;align-items:flex-start}
+.exnum{width:38px;height:38px;border-radius:50%;background:var(--soft);color:var(--wine);display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+dialog{border:1px solid var(--line);border-radius:28px;background:var(--card);color:var(--ink);max-width:min(680px,94vw);width:680px;padding:22px}
+dialog h2{font-family:var(--serif);font-size:24px;font-weight:600;margin:0 0 10px}
+dialog::backdrop{background:rgba(60,40,25,.4)}
+.fooditem{display:flex;gap:8px;align-items:center;width:100%;text-align:left;border-radius:16px;margin:6px 0}
 .chart{display:flex;align-items:flex-end;gap:6px;height:110px;border-bottom:2px solid var(--line);padding-top:10px;overflow-x:auto}
 .chart .col{min-width:34px;text-align:center;font-size:11px;color:var(--mut)}.chart .col i{display:block;background:var(--olive);border-radius:6px 6px 0 0;margin:0 auto;width:24px}
-.gridmeso{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.cell{border:1px solid var(--line);border-radius:12px;padding:9px 2px;text-align:center;font-size:12px;background:#fff;min-height:44px}
-.cell.done{background:#e3ecd8;border-color:var(--olive);color:var(--olive);font-weight:700}.cell.started{background:#f7ead2}
-.cell.next{outline:3px solid var(--terra);outline-offset:-1px;font-weight:800}
-.notice{background:#f7ead2;border:1px solid var(--gold);border-radius:14px;padding:12px;margin:10px 0}.oktxt{color:var(--ok);font-weight:700}
+.gridmeso{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{border:1px solid var(--line);border-radius:14px;padding:9px 2px;text-align:center;font-size:12px;background:#fff;min-height:44px}
+.cell.done{background:#e9edda;border-color:#cdd6b8;color:var(--olive);font-weight:700}.cell.started{background:#f7ead2}
+.cell.next{outline:2px solid var(--terra);outline-offset:-1px;font-weight:800}
+.notice{background:#f7f0e6;border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0}.oktxt{color:var(--ok);font-weight:700}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.cal .dow{text-align:center;font-size:11px;color:var(--mut);font-weight:700;padding:4px 0}
-.calday{aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;border:2px solid transparent;background:#fff;position:relative;padding:0;min-height:40px}
+.calday{aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;border:2px solid transparent;background:#fdf8f1;position:relative;padding:0;min-height:40px}
 .calday.period{background:var(--wine2);color:#fff;font-weight:800}
 .calday.periodPred{background:#f3cfd3;color:var(--wine);font-weight:700}
-.calday.fertile{background:#e6ecd7;color:var(--olive);font-weight:700}
+.calday.fertile{background:#e9edda;color:var(--olive);font-weight:700}
 .calday.ovul{background:var(--olive);color:#fff;font-weight:800}
 .calday.today{border-color:var(--terra)}
 .calday .dot{width:5px;height:5px;border-radius:50%;background:var(--gold);position:absolute;bottom:4px}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:10px}
 .legend i{width:12px;height:12px;border-radius:50%;display:inline-block;vertical-align:-1px;margin-right:4px}
-.calday.fertileProb{background:#cfe0b8;color:var(--olive);font-weight:800;box-shadow:inset 0 0 0 2px var(--olive)}
+.calday.fertileProb{background:#dfe8c8;color:var(--olive);font-weight:800;box-shadow:inset 0 0 0 2px var(--olive)}
 .calday .marks{position:absolute;bottom:1px;left:0;right:0;display:flex;gap:2px;justify-content:center;align-items:center;font-size:9px;line-height:1}
 .calday .marks .dot{position:static;width:5px;height:5px}
 .calday .sexmark{color:#c2183f;font-size:11px}.calday.period .sexmark,.calday.ovul .sexmark{color:#ffd9df}
 .calday .testmark{font-weight:900;color:var(--wine)}
 .analysis li{margin:6px 0}.fieldgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fieldgrid select,.fieldgrid input{width:100%}
-@media(max-width:520px){.fieldgrid{grid-template-columns:1fr 1fr}}
-.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}.stat b{font-size:22px;display:block}
-.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quick button{padding:16px 10px;border-radius:18px;flex-direction:column;gap:6px}
+.stat{background:#fdf8f1;border:1px solid var(--line);border-radius:20px;padding:14px}.stat b{font-family:var(--serif);font-size:22px;font-weight:600;display:block}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quick button{padding:16px 10px;border-radius:20px;flex-direction:column;gap:6px}
 .quick button svg{width:26px;height:26px;color:var(--wine)}
 details summary{cursor:pointer;font-weight:700;padding:6px 0}
 </style>
 </head>
 <body>
-<header><h1>Dieta y entreno</h1><p id="headDate"></p></header>
 <main>
 <section id="view-home" class="view"></section>
 <section id="view-diet" class="view"></section>
 <section id="view-train" class="view"></section>
-<section id="view-health" class="view"></section>
+<section id="view-weight" class="view"></section>
+<section id="view-cycle" class="view"></section>
 </main>
 <nav id="mainNav"></nav>
 <dialog id="dlg"></dialog>
@@ -132,10 +154,12 @@ const icon=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 function iso(d=new Date()){const x=new Date(d);x.setMinutes(x.getMinutes()-x.getTimezoneOffset());return x.toISOString().slice(0,10)}
 function addDays(date,n){const d=new Date(date+"T12:00:00");d.setDate(d.getDate()+n);return iso(d)}
 function diffDays(a,b){return Math.round((new Date(a+"T12:00:00")-new Date(b+"T12:00:00"))/86400000)}
-function fmtDate(date){return new Date(date+"T12:00:00").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
+function cap1(t){return t.charAt(0).toUpperCase()+t.slice(1)}
+function fmtDate(date){return cap1(new Date(date+"T12:00:00").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long",year:"numeric"}))}
+function fmtDateNoYear(date){return cap1(new Date(date+"T12:00:00").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"}))}
 function fmtShort(date){return new Date(date+"T12:00:00").toLocaleDateString("es-ES",{day:"numeric",month:"short"})}
 let S;
-function seedState(){return{v:1,goals:{kcal:1660,p:115,hc:155,g:62},foods:JSON.parse(JSON.stringify(SEED.foods)),entries:{},mesocycles:[JSON.parse(JSON.stringify(SEED.meso))],activeMeso:SEED.meso.id,sessions:{},uploads:[],trainPos:{mesoId:SEED.meso.id,week:8,day:4},weight:{goal:null,logs:[]},cycle:{cycleLen:31,periodLen:4,starts:[],days:{}}}}
+function seedState(){return{v:1,goals:{kcal:1660,p:115,hc:155,g:62},foods:JSON.parse(JSON.stringify(SEED.foods)),entries:{},mesocycles:[JSON.parse(JSON.stringify(SEED.meso))],activeMeso:SEED.meso.id,sessions:{},uploads:[],trainPos:{mesoId:SEED.meso.id,week:8,day:5},weight:{goal:null,logs:[]},cycle:{cycleLen:31,periodLen:4,starts:[],days:{}}}}
 function migrate(){let changed=false;
  if(!S.weight){S.weight={goal:null,logs:[]};changed=true}
  if(!S.cycle){S.cycle={cycleLen:31,periodLen:4,starts:[],days:{}};changed=true}
@@ -143,7 +167,8 @@ function migrate(){let changed=false;
  for(const d of Object.values(S.cycle.days))normalizeDayLog(d);
  for(const list of Object.values(S.entries||{}))for(const e of list)if(e.eaten===undefined){e.eaten=true;changed=true}
  if(S.trainPos===undefined){S.trainPos=null;changed=true}
- if(!S.trainPos&&!Object.keys(S.sessions||{}).length){S.trainPos={mesoId:S.activeMeso,week:8,day:4};changed=true}
+ if(!S.trainPos&&!Object.keys(S.sessions||{}).length){S.trainPos={mesoId:S.activeMeso,week:8,day:5};changed=true}
+ if(S.trainPos&&S.trainPos.week===8&&S.trainPos.day===4&&!Object.keys(S.sessions||{}).length){S.trainPos={mesoId:S.activeMeso,week:8,day:5};changed=true}
  if(changed)save()}
 function normalizeDayLog(log){log.symptoms=log.symptoms||[];log.pains=log.pains||[];log.mood=log.mood||"";log.note=log.note||"";
  log.bleed=log.bleed||"";log.painIntensity=log.painIntensity||"";log.energy=log.energy||"";log.cervical=log.cervical||"";
@@ -274,53 +299,70 @@ function cycleAnalysisHtml(){const ci=cycleInfo(),sex=sexSummary(),patterns=symp
  return`<div class="analysis"><h3>Análisis</h3><ul>${items.map(x=>`<li>${x}</li>`).join("")}</ul>
  <p class="mut small">El análisis se recalcula al guardar síntomas, tests, temperatura o sangrado. Son estimaciones a partir de tus registros: no es un diagnóstico ni un método anticonceptivo.</p></div>`}
 function countdown(n){if(n===0)return"hoy";if(n===1)return"mañana";if(n>1)return"en "+n+" días";return"hace "+Math.abs(n)+" días"}
-function macroBars(t,label=""){const g=S.goals;const bar=(l,val,goal,unit,cls)=>`<div class="row spread"><span><strong>${l}</strong></span><span>${fmt(val)} / ${fmt(goal)} ${unit} · quedan ${fmt(Math.max(0,goal-val))}</span></div><div class="bar ${cls}"><i style="width:${goal?Math.min(100,val/goal*100):0}%"></i></div>`;
+function macroBars(t,label=""){const g=S.goals;const bar=(l,val,goal,unit,cls)=>`<div class="row spread macrorow"><span>${l}</span><span class="mut">${fmt(val)} / ${fmt(goal)} ${unit} · quedan ${fmt(Math.max(0,goal-val))} ${unit}</span></div><div class="bar ${cls}"><i style="width:${goal?Math.min(100,val/goal*100):0}%"></i></div>`;
 return bar("Proteína",t.p,g.p,"g","p")+bar("Hidratos",t.hc,g.hc,"g","hc")+bar("Grasa",t.g,g.g,"g","g")}
 function goalsForm(){const g=S.goals;return`<details><summary>Editar objetivos diarios</summary><div class="grid4" style="margin-top:10px">
 ${[["kcal","kcal"],["p","Proteína g"],["hc","Hidratos g"],["g","Grasa g"]].map(([k,l])=>`<div><label>${l}</label><input type="number" min="0" value="${g[k]}" data-goal="${k}"></div>`).join("")}</div></details>`}
-function ring(pct,center,sub){const r=56,c=2*Math.PI*r,off=c*(1-Math.min(1,Math.max(0,pct)));
-return`<div class="ringwrap"><svg width="132" height="132"><circle cx="66" cy="66" r="${r}" fill="none" stroke="#eee0cb" stroke-width="12"/><circle cx="66" cy="66" r="${r}" fill="none" stroke="#c05f3c" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}"/></svg><div class="ringtxt"><b>${center}</b><span>${sub}</span></div></div>`}
+function ring(pct,center,sub){const r=64,c=2*Math.PI*r,off=c*(1-Math.min(1,Math.max(0,pct)));
+return`<div class="ringwrap"><svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="${r}" fill="none" stroke="#eee2d3" stroke-width="13"/><circle cx="75" cy="75" r="${r}" fill="none" stroke="#8a2b3a" stroke-width="13" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}"/></svg><div class="ringtxt"><b>${center}</b><span>${sub}</span></div></div>`}
 function weightMini(){const logs=weightLogs();if(!logs.length)return`<p class="mut">Sin registros todavía.</p>`;
  const last=logs[logs.length-1],pts=logs.slice(-14);
  const min=Math.min(...pts.map(l=>l.kg)),max=Math.max(...pts.map(l=>l.kg)),rg=Math.max(.5,max-min);
  const coords=pts.map((l,i)=>`${pts.length===1?60:i/(pts.length-1)*120},${34-(l.kg-min)/rg*28}`).join(" ");
- return`<div class="row spread"><div><div class="big" style="font-size:32px">${fmt(last.kg,1)} kg</div><div class="mut small">${fmtShort(last.date)}${S.weight.goal?` · objetivo ${fmt(S.weight.goal,1)} kg`:""}</div></div>
- <svg width="124" height="40" viewBox="0 0 124 40"><polyline points="${coords}" fill="none" stroke="#5d6636" stroke-width="3" stroke-linecap="round"/></svg></div>`}
+ return`<div class="row spread"><div><div class="big" style="font-size:34px">${fmt(last.kg,1)} kg</div><div class="mut small">${fmtShort(last.date)}${S.weight.goal?` · objetivo ${fmt(S.weight.goal,1)} kg`:""}</div></div>
+ <svg width="124" height="40" viewBox="0 0 124 40"><polyline points="${coords}" fill="none" stroke="#6b7248" stroke-width="3" stroke-linecap="round"/></svg></div>`}
 function cycleSummary(){const ci=cycleInfo();if(!ci)return`<p class="mut">Configura tu ciclo para ver predicciones de regla y ovulación.</p>`;
- return`<div class="row spread"><div><div class="big" style="font-size:32px">Día ${ci.dayOfCycle}</div><div class="mut">Fase ${ci.phase.toLowerCase()}</div></div>
+ return`<div class="row spread"><div><div class="big" style="font-size:34px">Día ${ci.dayOfCycle}</div><div class="mut">Fase ${ci.phase.toLowerCase()}</div></div>
  <div class="small" style="text-align:right">Próxima regla<br><strong>${fmtShort(ci.nextPeriod)}</strong> · ${countdown(ci.toPeriod)}<br>Ovulación prevista<br><strong>${fmtShort(ci.ovulation)}</strong> · ${countdown(ci.toOvulation)}</div></div>`}
 function renderHome(){const today=iso(),planned=totals(today),eaten=totals(today,true),g=S.goals,ns=nextSession(),m=activeMeso();
 const monday=addDays(today,-((new Date(today+"T12:00:00").getDay()+6)%7));let dietDays=0;for(let i=0;i<7;i++)if(entriesOf(addDays(monday,i)).length)dietDays++;
 const ws=ns?weekSessions(ns.week):{done:m.days.length,total:m.days.length};
 const exs=ns?m.days[ns.day-1].exercises.slice(0,4).map(e=>esc(e.name)).join(" · "):"";
-const toEat={kcal:planned.kcal-eaten.kcal,p:planned.p-eaten.p,hc:planned.hc-eaten.hc,g:planned.g-eaten.g};
+const remaining=Math.max(0,g.kcal-eaten.kcal),toEatPlan=Math.max(0,planned.kcal-eaten.kcal);
+const hour=new Date().getHours(),greet=hour<7?"Buenas noches":hour<13?"Buenos días":hour<21?"Buenas tardes":"Buenas noches";
+const ci=cycleInfo();let testHint="";
+if(ci){if(ci.toPeriod<0)testHint="La regla lleva "+Math.abs(ci.toPeriod)+" días de retraso: toca test de embarazo si quieres comprobarlo.";
+else if(today>=ci.fertileStart&&today<=ci.fertileEnd&&dayLogOf(today).ovTest!=="positivo")testHint="Toca test de ovulación hoy.";
+else if(today<ci.fertileStart)testHint="Test de ovulación a partir del "+fmtShort(ci.fertileStart)+"."}
 $("#view-home").innerHTML=`
-<div class="card hero"><p class="mut" style="text-transform:capitalize;margin-top:0">${fmtDate(today)}</p>
-<div class="row"><div>${ring(g.kcal?eaten.kcal/g.kcal:0,fmt(eaten.kcal),"kcal comidas")}</div>
-<div class="grow"><div class="mut">Te quedan por comer del plan</div><div class="big">${fmt(Math.max(0,toEat.kcal))} <span style="font-size:18px">kcal</span></div>
-<p class="mut">Planificado ${fmt(planned.kcal)} / objetivo ${fmt(g.kcal)} kcal<br>${fmt(eaten.p)}P · ${fmt(eaten.hc)}HC · ${fmt(eaten.g)}G comidos<br>Por comer: ${fmt(Math.max(0,toEat.p))}P · ${fmt(Math.max(0,toEat.hc))}HC · ${fmt(Math.max(0,toEat.g))}G</p>
-<button class="primary" data-act="go" data-view="diet">${icon("food")} Marcar comidas</button></div></div>
-<div style="margin-top:10px">${macroBars(eaten)}</div>${goalsForm()}</div>
-<div class="card wine"><div class="row spread"><h2 style="margin:0">${ns?(ns.started?"Continúa tu entreno":"Siguiente entreno"):"Mesociclo completado"}</h2>${icon("dumb")}</div>
-${ns?`<p style="font-size:20px;margin:10px 0 4px"><strong>${esc(m.name)} · Semana ${ns.week} · Día ${ns.day}</strong></p><p class="mut">${exs}…</p>
-<div class="bar terra"><i style="width:${ws.total?ws.done/ws.total*100:0}%"></i></div><p class="mut small">Semana ${ns.week}: ${ws.done}/${ws.total} sesiones hechas</p>
-<button class="terra" data-act="start-session" data-week="${ns.week}" data-day="${ns.day}">${icon("play")} ${ns.started?"Continuar entreno":"Empezar entreno"}</button>`
+<h1 class="greet">${greet}, Iris</h1>
+<p class="dateLine">${fmtDateNoYear(today)}</p>
+<div class="card">
+<div class="cardhead"><h2>Dieta de hoy</h2><button class="pilllink" data-act="go" data-view="diet">Ir a Dieta</button></div>
+<div class="dietflex">${ring(g.kcal?eaten.kcal/g.kcal:0,fmt(remaining),"kcal restantes")}
+<div class="grow"><p>Comido <strong>${fmt(eaten.kcal)} kcal</strong> de ${fmt(g.kcal)}</p>
+<p>${!entriesOf(today).length?"Aún no has registrado nada hoy.":toEatPlan>0?"Te quedan "+fmt(toEatPlan)+" kcal por comer del plan.":"Plan de hoy completado."}</p></div></div>
+<div style="margin-top:8px">${macroBars(eaten)}</div>
+<div class="innerbox"><p>Carga uno de tus días tipo y ve marcando según comas.</p>
+<div class="stackbtns"><button class="primary" data-act="templates" data-today="1">Cargar un día tipo</button>
+<button data-act="quick-add">Añadir alimento</button></div></div>
+${goalsForm()}</div>
+<div class="card">
+<div class="cardhead"><h2>${ns?(ns.started?"Continúa tu entreno":"Siguiente entreno"):"Mesociclo completado"}</h2><button class="pilllink" data-act="go" data-view="train">Ir a Entreno</button></div>
+${ns?`<p class="big" style="font-size:28px;margin:14px 0 4px">Semana ${ns.week} · Día ${ns.day}</p>
+<p class="mut" style="margin:0 0 6px">${esc(m.name)} · ${exs}…</p>
+<div class="bar terra"><i style="width:${ws.total?ws.done/ws.total*100:0}%"></i></div>
+<p class="mut small">Semana ${ns.week}: ${ws.done}/${ws.total} sesiones hechas</p>
+<button class="primary" data-act="start-session" data-week="${ns.week}" data-day="${ns.day}">${ns.started?"Continuar entreno":"Empezar entreno"}</button>`
 :`<p class="mut">Has completado todas las sesiones de ${esc(m.name)}. Sube la siguiente rutina desde Entreno.</p>`}</div>
-<div class="grid2">
-<div class="card" style="margin:0"><div class="row spread"><h2 style="margin:0">Peso</h2>${icon("scale")}</div><div style="margin-top:10px">${weightMini()}</div>
-<button class="smallb" data-act="go" data-view="health" style="margin-top:10px">Registrar peso</button></div>
-<div class="card" style="margin:0"><div class="row spread"><h2 style="margin:0">Ciclo</h2>${icon("moon")}</div><div style="margin-top:10px">${cycleSummary()}</div>
-${daySummaryText(iso())?`<p class="small" style="margin-top:10px"><strong>Hoy:</strong> ${esc(daySummaryText(iso()))}</p>`:'<p class="mut small" style="margin-top:10px">Hoy aún no has registrado síntomas.</p>'}
-<div class="row" style="margin-top:10px"><button class="smallb terra" data-act="go-health-today">Registrar síntomas</button>
-<button class="smallb" data-act="sex-today">${dayLogOf(iso()).sex?"♥ Sexo hoy ✓":"♡ Marcar sexo hoy"}</button>
-<button class="smallb" data-act="go" data-view="health">Calendario</button></div></div></div>
-<div class="card" style="margin-top:14px"><h2>Tu semana</h2><div class="grid2"><div class="stat"><b>${ws.done}/${ws.total}</b><span class="mut">sesiones${ns?" de la semana "+ns.week:""}</span></div>
+<div class="card">
+<div class="cardhead"><h2>Peso</h2><button class="pilllink" data-act="go" data-view="weight">Ir a Peso</button></div>
+<div style="margin-top:12px">${weightMini()}</div>
+<button class="smallb" data-act="go" data-view="weight" style="margin-top:12px">Registrar peso</button></div>
+<div class="card">
+<div class="cardhead"><h2>Ciclo</h2><button class="pilllink" data-act="go" data-view="cycle">Ir a Ciclo</button></div>
+<div style="margin-top:12px">${cycleSummary()}</div>
+${testHint?`<p class="small" style="margin-top:10px"><strong>${esc(testHint)}</strong></p>`:""}
+${daySummaryText(today)?`<p class="small" style="margin-top:10px"><strong>Hoy:</strong> ${esc(daySummaryText(today))}</p>`:'<p class="mut small" style="margin-top:10px">Hoy aún no has registrado síntomas.</p>'}
+<div class="row" style="margin-top:12px"><button class="smallb primary" data-act="go-health-today">Registrar síntomas</button>
+<button class="smallb" data-act="sex-today">${dayLogOf(today).sex?"♥ Sexo hoy ✓":"♡ Marcar sexo hoy"}</button></div></div>
+<div class="card"><h2>Tu semana</h2><div class="grid2"><div class="stat"><b>${ws.done}/${ws.total}</b><span class="mut">sesiones${ns?" de la semana "+ns.week:""}</span></div>
 <div class="stat"><b>${dietDays}/7</b><span class="mut">días de dieta registrados</span></div></div></div>
 <div class="card"><h2>Accesos rápidos</h2><div class="quick">
-<button data-act="templates">${icon("food")}Cargar plantilla</button>
+<button data-act="templates" data-today="1">${icon("food")}Cargar día tipo</button>
 <button data-act="quick-add">${icon("plus")}Añadir alimento</button>
 <button data-act="go" data-view="train">${icon("dumb")}Entreno</button>
-<button data-act="go" data-view="health">${icon("heart")}Peso y ciclo</button></div>
+<button data-act="go" data-view="cycle">${icon("moon")}Ciclo</button></div>
 <p class="mut small">Tus datos se guardan solo en este iPhone/navegador. Exporta una copia JSON de vez en cuando.</p></div>`}
 function renderDiet(){const date=ui.date,planned=totals(date),eaten=totals(date,true),g=S.goals,ents=entriesOf(date);
 const toEat={kcal:planned.kcal-eaten.kcal,p:planned.p-eaten.p,hc:planned.hc-eaten.hc,g:planned.g-eaten.g};
@@ -342,10 +384,11 @@ rows+=`<tr><td>${new Date(d+"T12:00:00").toLocaleDateString("es-ES",{weekday:"sh
 hist=`<div class="chips"><button class="chip ${ui.hist===7?"active":""}" data-act="hist" data-n="7">7 días</button><button class="chip ${ui.hist===30?"active":""}" data-act="hist" data-n="30">30 días</button></div>
 <table><tr><th>Día</th><th>kcal comidas/plan</th><th>Prot</th><th>HC</th><th>Grasa</th></tr>${rows}</table>`}
 $("#view-diet").innerHTML=`
-<div class="card hero"><div class="row spread"><button data-act="date-move" data-n="-1">‹</button>
+<h1 class="pagetitle">Dieta</h1><p class="dateLine">${fmtDateNoYear(date)}</p>
+<div class="card"><div class="row spread"><button data-act="date-move" data-n="-1">‹</button>
 <input type="date" id="dietDate" value="${date}"><button data-act="date-move" data-n="1">›</button><button data-act="date-today">Hoy</button></div>
-<p class="mut" style="text-transform:capitalize">${fmtDate(date)}</p>
-<div class="row">${ring(g.kcal?eaten.kcal/g.kcal:0,fmt(eaten.kcal),"kcal comidas")}
+
+<div class="row">${ring(g.kcal?eaten.kcal/g.kcal:0,fmt(Math.max(0,g.kcal-eaten.kcal)),"kcal restantes")}
 <div class="grow"><div class="mut">Por comer del plan</div><div class="big">${fmt(Math.max(0,toEat.kcal))} <span style="font-size:18px">kcal</span></div>
 <p class="mut">Comido ${fmt(eaten.kcal)} · planificado ${fmt(planned.kcal)} · objetivo ${fmt(g.kcal)} kcal<br>
 Por comer: ${fmt(Math.max(0,toEat.p))}P · ${fmt(Math.max(0,toEat.hc))}HC · ${fmt(Math.max(0,toEat.g))}G<br>
@@ -392,7 +435,8 @@ return`<button class="cell ${s?.completed?"done":s?"started":""} ${isNext?"next"
 const manage=m.days[ui.manageDay-1];
 const adv=sess?.completed?advancePos(ui.week,ui.day):null;
 $("#view-train").innerHTML=`
-<div class="card wine"><div class="row spread"><h2 style="margin:0">${esc(m.name)}</h2>${icon("dumb")}</div>
+<h1 class="pagetitle">Entreno</h1><p class="dateLine">${esc(m.name)} · semana ${ui.week} de ${m.weeks}</p>
+<div class="card"><div class="row spread"><h2 style="margin:0">${esc(m.name)}</h2>${icon("dumb")}</div>
 <p style="font-size:22px;margin:10px 0 2px"><strong>Semana ${ui.week} · Día ${ui.day}</strong>${sess?.completed?" · hecha ✓":""}</p>
 <p class="mut">${ns?`Siguiente sesión guardada: semana ${ns.week}, día ${ns.day}.`:"Mesociclo completado."} Semana ${ui.week}: ${ws.done}/${ws.total} sesiones.</p>
 <div class="bar terra"><i style="width:${totalSets?doneSets/totalSets*100:0}%"></i></div>
@@ -432,7 +476,7 @@ function weightChart(){const logs=weightLogs();if(logs.length<2)return"";
  const goalY=S.weight.goal?96-(S.weight.goal-min)/rg*78:null;
  return`<svg viewBox="0 0 320 112" style="width:100%;height:auto" role="img" aria-label="Gráfica de peso">
  ${goalY!==null&&goalY>4&&goalY<108?`<line x1="10" x2="310" y1="${goalY}" y2="${goalY}" stroke="#b07d2b" stroke-dasharray="5 4"/><text x="12" y="${goalY-4}" font-size="10" fill="#b07d2b">objetivo ${fmt(S.weight.goal,1)} kg</text>`:""}
- <polyline points="${coords}" fill="none" stroke="#5d6636" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+ <polyline points="${coords}" fill="none" stroke="#6b7248" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
  ${pts.map((l,i)=>`<circle cx="${10+i/(pts.length-1)*300}" cy="${96-(l.kg-min)/rg*78}" r="3.5" fill="#6d1f2c"/>`).join("")}
  <text x="10" y="110" font-size="10" fill="#7a6558">${fmtShort(pts[0].date)}</text>
  <text x="310" y="110" font-size="10" fill="#7a6558" text-anchor="end">${fmtShort(pts[pts.length-1].date)}</text></svg>`}
@@ -444,7 +488,7 @@ function calendarHtml(){const base=new Date();base.setDate(1);base.setMonth(base
  const marks=log?`<span class="marks">${log.sex?'<span class="sexmark">♥</span>':""}${log.ovTest==="positivo"?'<span class="testmark">+</span>':""}${log.cervical==="clara"?'<span>~</span>':""}${hasDayData(log)?'<span class="dot"></span>':""}</span>`:"";
  cells+=`<button class="calday ${cls} ${date===iso()?"today":""}" data-act="cal-day" data-date="${date}" aria-label="${date}">${d}${marks}</button>`}
  return`<div class="row spread"><button class="smallb" data-act="cal-move" data-n="-1">‹</button>
- <strong style="text-transform:capitalize">${base.toLocaleDateString("es-ES",{month:"long",year:"numeric"})}</strong>
+ <strong>${cap1(base.toLocaleDateString("es-ES",{month:"long",year:"numeric"}))}</strong>
  <button class="smallb" data-act="cal-move" data-n="1">›</button></div>
  <div class="cal" style="margin-top:10px">${cells}</div>
  <div class="legend"><span><i style="background:#8a2b3a"></i>Regla registrada</span><span><i style="background:#f3cfd3"></i>Regla prevista</span>
@@ -455,8 +499,8 @@ const ci=cycleInfo(),day=ui.healthDay,dayLog=dayLogOf(day),sexSum=sexSummary();
 const starts=[...S.cycle.starts].reverse();
 const histRows=starts.map((s,i)=>{const prev=starts[i+1];return`<tr><td>${fmtShort(s)} ${s.slice(0,4)}</td><td>${prev?diffDays(s,prev)+" días":"—"}</td>
 <td><button class="smallb danger" data-act="del-period" data-date="${s}">Borrar</button></td></tr>`}).join("");
-$("#view-health").innerHTML=`
-<div class="card hero"><div class="row spread"><h2 style="margin:0">Peso</h2>${icon("scale")}</div>
+const weightHtml=`
+<div class="card"><div class="cardhead"><h2>Peso</h2>${icon("scale")}</div>
 ${last?`<div class="row spread" style="margin-top:10px"><div><div class="big">${fmt(last.kg,1)} kg</div><div class="mut">Último registro · ${fmtDate(last.date)}</div></div>
 <div class="small" style="text-align:right">${c7?`7 días: <strong>${c7.diff>0?"+":""}${fmt(c7.diff,1)} kg</strong><br>`:""}${c30?`30 días: <strong>${c30.diff>0?"+":""}${fmt(c30.diff,1)} kg</strong><br>`:""}${S.weight.goal?`Objetivo: <strong>${fmt(S.weight.goal,1)} kg</strong> (faltan ${fmt(Math.abs(last.kg-S.weight.goal),1)})`:""}</div></div>
 ${weightChart()}`:'<p class="mut">Registra tu primer peso para ver la evolución.</p>'}
@@ -467,8 +511,9 @@ ${weightChart()}`:'<p class="mut">Registra tu primer peso para ver la evolución
 <div style="align-self:end"><button data-act="save-wgoal">Guardar objetivo</button></div></div>
 ${logs.length?`<h3>Registros</h3><table><tr><th>Fecha</th><th>kg</th><th></th></tr>
 ${[...logs].reverse().slice(0,15).map(l=>`<tr><td>${l.date}</td><td><input type="number" step="0.1" value="${l.kg}" data-weight-edit="${l.id}" style="width:76px;padding:6px"></td>
-<td><button class="smallb danger" data-act="del-weight" data-id="${l.id}">Borrar</button></td></tr>`).join("")}</table>`:""}</div>
-<div class="card"><div class="row spread"><h2 style="margin:0">Mi ciclo</h2>${icon("moon")}</div>
+<td><button class="smallb danger" data-act="del-weight" data-id="${l.id}">Borrar</button></td></tr>`).join("")}</table>`:""}</div>`;
+const cycleHtml=`
+<div class="card"><div class="cardhead"><h2>Mi ciclo</h2>${icon("moon")}</div>
 ${ci?`<div style="margin-top:12px">${cycleSummary()}</div>
 <div class="grid2" style="margin-top:12px">
 <div class="stat"><b>${fmtShort(ci.nextPeriod)}</b><span class="mut">Próxima regla · ${countdown(ci.toPeriod)}</span></div>
@@ -495,7 +540,7 @@ ${cycleAnalysisHtml()}
 <label class="btn">Elegir archivo de Flo<input type="file" id="floFile" accept=".json,.csv,.txt,application/json,text/plain,text/csv" hidden></label>
 ${starts.length?`<h3>Historial de ciclos</h3><table><tr><th>Inicio de regla</th><th>Duración ciclo</th><th></th></tr>${histRows}</table>`:""}
 </div>
-<div class="card" id="dayLogCard"><h2>Registro del día · <span style="text-transform:capitalize">${fmtShort(day)}</span></h2>
+<div class="card" id="dayLogCard"><h2>Registro del día · <span>${fmtShort(day)}</span></h2>
 <label>Día</label><input type="date" id="healthDate" value="${day}">
 ${daySummaryText(day)?`<div class="notice small"><strong>Resumen:</strong> ${esc(daySummaryText(day))}${dayLog.note?`<br>${esc(dayLog.note)}`:""}</div>`:'<p class="mut small">Sin registro este día todavía.</p>'}
 <div class="fieldgrid" style="margin-top:12px">
@@ -519,13 +564,15 @@ ${daySummaryText(day)?`<div class="notice small"><strong>Resumen:</strong> ${esc
 <div class="row" style="margin-top:10px"><button class="primary" data-act="save-daylog">Guardar y actualizar análisis</button>
 ${hasDayData(dayLog)?'<button class="danger" data-act="delete-daylog">Borrar registro del día</button>':""}</div>
 <p class="mut small">Si marcas sangrado ligero/medio/abundante dos días seguidos, te propondré confirmar ese inicio de regla y recalcularé las predicciones. Un test positivo o una subida sostenida de temperatura ajustan la ovulación prevista.</p></div>
-<div class="card"><h2>Copia de datos</h2><div class="chips"><button data-act="export">Exportar JSON</button>
+`;
+const copyHtml=`<div class="card"><h2>Copia de datos</h2><div class="chips"><button data-act="export">Exportar JSON</button>
 <label class="btn">Importar JSON<input type="file" accept="application/json,.json" data-import hidden></label></div>
-<p class="mut small">La copia incluye dieta, entreno, peso y ciclo.</p></div>`}
-function renderNav(){$("#mainNav").innerHTML=[["home","Inicio","home"],["diet","Dieta","food"],["train","Entreno","dumb"],["health","Salud","heart"]]
+<p class="mut small">La copia incluye dieta, entreno, peso y ciclo.</p></div>`;
+$("#view-weight").innerHTML=`<h1 class="pagetitle">Peso</h1><p class="dateLine">${fmtDateNoYear(iso())}</p>`+weightHtml+copyHtml;
+$("#view-cycle").innerHTML=`<h1 class="pagetitle">Ciclo</h1><p class="dateLine">${fmtDateNoYear(iso())}</p>`+cycleHtml+copyHtml}
+function renderNav(){$("#mainNav").innerHTML=[["home","Inicio","home"],["diet","Dieta","food"],["train","Entreno","dumb"],["weight","Peso","scale"],["cycle","Ciclo","moon"]]
 .map(([v,l,i])=>`<button data-nav="${v}" class="${ui.view===v?"active":""}">${icon(i)}${l}</button>`).join("")}
-function render(){renderNav();$$(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+ui.view));
-$("#headDate").textContent=fmtDate(iso());
+function render(){if(ui.view==="health")ui.view="cycle";renderNav();$$(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+ui.view));
 if(ui.view==="home")renderHome();else if(ui.view==="diet")renderDiet();else if(ui.view==="train")renderTrain();else renderHealth();bindDynamic()}
 function openDlg(html){const d=$("#dlg");d.innerHTML=html;if(!d.open)d.showModal();bindDynamic()}
 function closeDlg(){const d=$("#dlg");if(d.open)d.close()}
@@ -650,10 +697,10 @@ catch(e){alert("Ese archivo no es una copia válida de Dieta y entreno.")}})}
 document.addEventListener("click",e=>{const nav=e.target.closest("[data-nav]");if(nav){ui.view=nav.dataset.nav;render();window.scrollTo(0,0);return}
 const b=e.target.closest("[data-act]");if(!b)return;const act=b.dataset.act;
 if(act==="go"){ui.view=b.dataset.view;render();window.scrollTo(0,0)}
-else if(act==="go-health-today"){ui.healthDay=iso();ui.view="health";render();setTimeout(()=>$("#dayLogCard")?.scrollIntoView({behavior:"smooth"}),50)}
+else if(act==="go-health-today"){ui.healthDay=iso();ui.view="cycle";render();setTimeout(()=>$("#dayLogCard")?.scrollIntoView({behavior:"smooth"}),50)}
 else if(act==="sex-today"){const log=dayLogOf(iso(),true);log.sex=!log.sex;if(!log.sex){log.sexProtected="";log.sexNote=""}S.cycle.days[iso()]=log;save();render()}
 else if(act==="close")closeDlg();
-else if(act==="templates")templatesDlg();
+else if(act==="templates"){if(b.dataset.today)ui.date=iso();templatesDlg()}
 else if(act==="quick-add"){ui.view="diet";ui.date=iso();render();foodPicker("Comida")}
 else if(act==="date-move"){ui.date=addDays(ui.date,+b.dataset.n);render()}
 else if(act==="date-today"){ui.date=iso();render()}
