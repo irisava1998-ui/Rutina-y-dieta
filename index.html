@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Dieta y entreno</title>
 <meta name="theme-color" content="#f6f1ea">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -111,6 +111,7 @@ dialog::backdrop{background:rgba(60,40,25,.4)}
 .quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quick button{padding:16px 10px;border-radius:20px;flex-direction:column;gap:6px}
 .quick button svg{width:26px;height:26px;color:var(--wine)}
 details summary{cursor:pointer;font-weight:700;padding:6px 0}
+html,body,button,a,input,select,textarea,label{touch-action:manipulation}input,select,textarea{font-size:16px}
 </style>
 </head>
 <body>
@@ -219,6 +220,7 @@ function weightChange(days){const logs=weightLogs();if(logs.length<2)return null
 /* Ciclo */
 function cycleLenAvg(){const st=S.cycle.starts;if(st.length>=2){const diffs=[];for(let i=Math.max(1,st.length-6);i<st.length;i++){const d=diffDays(st[i],st[i-1]);if(d>=15&&d<=60)diffs.push(d)}
  if(diffs.length)return Math.round(diffs.reduce((a,b)=>a+b,0)/diffs.length)}return S.cycle.cycleLen||28}
+function cycleStats(){const st=S.cycle.starts,diffs=[];for(let i=1;i<st.length;i++){const d=diffDays(st[i],st[i-1]);if(d>=15&&d<=60)diffs.push(d)}if(!diffs.length)return null;return{mean:diffs.reduce((a,b)=>a+b,0)/diffs.length,min:Math.min(...diffs),max:Math.max(...diffs),n:diffs.length}}
 function cycleAnchor(date){const st=S.cycle.starts;if(!st.length)return null;const C=cycleLenAvg();
  let base=st[st.length-1];for(const s of st)if(s<=date)base=s;
  const k=Math.floor(diffDays(date,base)/C);return{start:addDays(base,k*C),C,actual:st.includes(addDays(base,k*C))}}
@@ -351,7 +353,7 @@ ${ns?`<p class="big" style="font-size:28px;margin:14px 0 4px">Semana ${ns.week} 
 <button class="smallb" data-act="go" data-view="weight" style="margin-top:12px">Registrar peso</button></div>
 <div class="card">
 <div class="cardhead"><h2>Ciclo</h2><button class="pilllink" data-act="go" data-view="cycle">Ir a Ciclo</button></div>
-<div style="margin-top:12px">${cycleSummary()}</div>
+<div style="margin-top:12px">${cycleSummary()}</div>${cycleStats()?`<p class="small" style="margin-top:8px">Media de tu ciclo: <strong>${fmt(cycleStats().mean,1)} días</strong> (${cycleStats().min}–${cycleStats().max} en ${cycleStats().n} ciclos)</p>`:""}
 ${testHint?`<p class="small" style="margin-top:10px"><strong>${esc(testHint)}</strong></p>`:""}
 ${daySummaryText(today)?`<p class="small" style="margin-top:10px"><strong>Hoy:</strong> ${esc(daySummaryText(today))}</p>`:'<p class="mut small" style="margin-top:10px">Hoy aún no has registrado síntomas.</p>'}
 <div class="row" style="margin-top:12px"><button class="smallb primary" data-act="go-health-today">Registrar síntomas</button>
@@ -519,7 +521,7 @@ ${ci?`<div style="margin-top:12px">${cycleSummary()}</div>
 <div class="stat"><b>${fmtShort(ci.nextPeriod)}</b><span class="mut">Próxima regla · ${countdown(ci.toPeriod)}</span></div>
 <div class="stat"><b>${fmtShort(ci.ovulation)}</b><span class="mut">Ovulación prevista · ${countdown(ci.toOvulation)}</span></div>
 <div class="stat"><b>${fmtShort(ci.fertileStart)} – ${fmtShort(ci.fertileEnd)}</b><span class="mut">Ventana fértil prevista</span></div>
-<div class="stat"><b>${ci.C} días</b><span class="mut">Duración media del ciclo · regla ${ci.P} días</span></div></div>`
+<div class="stat"><b>${cycleStats()?fmt(cycleStats().mean,1):ci.C} días</b><span class="mut">Media de tu ciclo${cycleStats()?` · entre ${cycleStats().min} y ${cycleStats().max} días (${cycleStats().n} ciclos)`:""} · regla ${ci.P} días</span></div></div>`
 :'<p class="mut">Aún no hay datos: indica el primer día de tu última regla y la duración habitual para ver predicciones.</p>'}
 <div style="margin-top:14px">${calendarHtml()}</div>
 <p class="mut small">Toca un día del calendario para registrar o editar síntomas y sexo de esa fecha.</p>

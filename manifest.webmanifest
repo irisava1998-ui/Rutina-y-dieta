@@ -1,18 +1,1 @@
-{
-  "name": "Dieta y entreno",
-  "short_name": "Dieta y entreno",
-  "lang": "es-ES",
-  "start_url": ".",
-  "scope": ".",
-  "display": "standalone",
-  "background_color": "#f6f1ea",
-  "theme_color": "#f6f1ea",
-  "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
-  ]
-}
+{"background_color": "#f6f1ea", "display": "standalone", "icons": [{"purpose": "any", "sizes": "any", "src": "icon.svg", "type": "image/svg+xml"}], "lang": "es-ES", "name": "Dieta y entreno", "scope": ".", "short_name": "Dieta y entreno", "start_url": ".", "theme_color": "#f6f1ea"}
