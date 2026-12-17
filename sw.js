@@ -1,4 +1,4 @@
-const CACHE = "dieta-entreno-v4";
+const CACHE = "dieta-entreno-v5";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -8,9 +8,10 @@ self.addEventListener("activate", event => {
 });
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
-  event.respondWith(caches.match(event.request).then(hit => hit || fetch(event.request).then(res => {
+  // Red primero para que las actualizaciones lleguen siempre; caché solo sin conexión.
+  event.respondWith(fetch(event.request).then(res => {
     const copy = res.clone();
     caches.open(CACHE).then(cache => cache.put(event.request, copy));
     return res;
-  }).catch(() => caches.match("./index.html"))));
+  }).catch(() => caches.match(event.request).then(hit => hit || caches.match("./index.html"))));
 });

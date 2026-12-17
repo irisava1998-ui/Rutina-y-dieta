@@ -135,14 +135,15 @@ function diffDays(a,b){return Math.round((new Date(a+"T12:00:00")-new Date(b+"T1
 function fmtDate(date){return new Date(date+"T12:00:00").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
 function fmtShort(date){return new Date(date+"T12:00:00").toLocaleDateString("es-ES",{day:"numeric",month:"short"})}
 let S;
-function seedState(){return{v:1,goals:{kcal:1660,p:115,hc:155,g:62},foods:JSON.parse(JSON.stringify(SEED.foods)),entries:{},mesocycles:[JSON.parse(JSON.stringify(SEED.meso))],activeMeso:SEED.meso.id,sessions:{},uploads:[],trainPos:null,weight:{goal:null,logs:[]},cycle:{cycleLen:28,periodLen:5,starts:[],days:{}}}}
+function seedState(){return{v:1,goals:{kcal:1660,p:115,hc:155,g:62},foods:JSON.parse(JSON.stringify(SEED.foods)),entries:{},mesocycles:[JSON.parse(JSON.stringify(SEED.meso))],activeMeso:SEED.meso.id,sessions:{},uploads:[],trainPos:{mesoId:SEED.meso.id,week:8,day:4},weight:{goal:null,logs:[]},cycle:{cycleLen:31,periodLen:4,starts:[],days:{}}}}
 function migrate(){let changed=false;
  if(!S.weight){S.weight={goal:null,logs:[]};changed=true}
- if(!S.cycle){S.cycle={cycleLen:28,periodLen:5,starts:[],days:{}};changed=true}
+ if(!S.cycle){S.cycle={cycleLen:31,periodLen:4,starts:[],days:{}};changed=true}
  S.cycle.starts=[...new Set(S.cycle.starts||[])].sort();S.cycle.days=S.cycle.days||{};S.cycle.dismissedStarts=S.cycle.dismissedStarts||[];
  for(const d of Object.values(S.cycle.days))normalizeDayLog(d);
  for(const list of Object.values(S.entries||{}))for(const e of list)if(e.eaten===undefined){e.eaten=true;changed=true}
  if(S.trainPos===undefined){S.trainPos=null;changed=true}
+ if(!S.trainPos&&!Object.keys(S.sessions||{}).length){S.trainPos={mesoId:S.activeMeso,week:8,day:4};changed=true}
  if(changed)save()}
 function normalizeDayLog(log){log.symptoms=log.symptoms||[];log.pains=log.pains||[];log.mood=log.mood||"";log.note=log.note||"";
  log.bleed=log.bleed||"";log.painIntensity=log.painIntensity||"";log.energy=log.energy||"";log.cervical=log.cervical||"";
