@@ -793,6 +793,8 @@ document.addEventListener("click",e=>{const chip=e.target.closest("[data-chip]")
  if(chip.dataset.chip==="mood"){const was=chip.classList.contains("sel");
   $$('[data-chip="mood"]').forEach(x=>x.classList.remove("sel"));if(!was)chip.classList.add("sel")}
  else chip.classList.toggle("sel")});
+/* Importación privada por enlace: #ciclo=AAAA-MM-DD,... guarda las fechas solo en este dispositivo y limpia la URL */
+(function(){try{const m=location.hash.match(/ciclo=([0-9,-]+)/);if(!m)return;const dates=m[1].split(",").filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d));if(!dates.length)return;S.cycle.starts=[...new Set([...(S.cycle.starts||[]),...dates])].sort();S.cycle.cycleLen=31;S.cycle.periodLen=4;save();history.replaceState(null,"",location.pathname+location.search)}catch(e){}})();
 const initNs=nextSession();if(initNs){ui.week=initNs.week;ui.day=initNs.day}
 render();
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
