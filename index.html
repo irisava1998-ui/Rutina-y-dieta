@@ -160,9 +160,10 @@ function fmtDate(date){return cap1(new Date(date+"T12:00:00").toLocaleDateString
 function fmtDateNoYear(date){return cap1(new Date(date+"T12:00:00").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"}))}
 function fmtShort(date){return new Date(date+"T12:00:00").toLocaleDateString("es-ES",{day:"numeric",month:"short"})}
 let S;
-function seedState(){return{v:1,goals:{kcal:1660,p:115,hc:155,g:62},foods:JSON.parse(JSON.stringify(SEED.foods)),entries:{},mesocycles:[JSON.parse(JSON.stringify(SEED.meso))],activeMeso:SEED.meso.id,sessions:{},uploads:[],trainPos:{mesoId:SEED.meso.id,week:8,day:5},weight:{goal:null,logs:[]},cycle:{cycleLen:31,periodLen:4,starts:[],days:{}}}}
+function seedState(){return{v:1,goals:{kcal:1660,p:115,hc:155,g:62},foods:JSON.parse(JSON.stringify(SEED.foods)),entries:{},mesocycles:[JSON.parse(JSON.stringify(SEED.meso))],activeMeso:SEED.meso.id,sessions:{},uploads:[],trainPos:{mesoId:SEED.meso.id,week:8,day:5},weight:{goal:null,logs:[]},cycle:{cycleLen:31,periodLen:4,starts:["2026-05-09","2026-06-10","2026-07-10","2026-08-08","2026-09-05","2026-10-08","2026-11-09","2026-12-11"],days:{}}}}
 function migrate(){let changed=false;
  if(!S.weight){S.weight={goal:null,logs:[]};changed=true}
+ if(S.cycle&&!S.cycle.starts.length){S.cycle.starts=["2026-05-09","2026-06-10","2026-07-10","2026-08-08","2026-09-05","2026-10-08","2026-11-09","2026-12-11"];S.cycle.cycleLen=31;S.cycle.periodLen=4;changed=true}
  if(!S.cycle){S.cycle={cycleLen:31,periodLen:4,starts:[],days:{}};changed=true}
  S.cycle.starts=[...new Set(S.cycle.starts||[])].sort();S.cycle.days=S.cycle.days||{};S.cycle.dismissedStarts=S.cycle.dismissedStarts||[];
  for(const d of Object.values(S.cycle.days))normalizeDayLog(d);
