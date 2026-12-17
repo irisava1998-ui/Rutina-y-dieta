@@ -13,7 +13,7 @@ App web estática (PWA) para llevar el control diario de dieta y entreno desde e
 - **Inicio:** anillo de kcal comidas, por comer del plan, siguiente sesión, peso, ciclo y accesos rápidos.
 - **Dieta:** plantillas como planificado y check de «comido» por alimento o comida completa, progreso comido vs planificado, biblioteca editable, favoritos, historial y objetivos.
 - **Entreno:** Mesociclo 11 visual (12 semanas, 5 días), posición guardada con siguiente sesión automática, registro por serie, última vez, progresión y récords.
-- **Salud:** control de peso con gráfica y objetivo, y ciclo con calendario, predicción de regla/ventana fértil/ovulación, síntomas, ánimo, notas e importación de exportación de Flo (JSON/CSV/TXT) con vista previa.
+- **Salud:** control de peso con gráfica y objetivo, y ciclo con calendario y predicción de regla/ventana fértil/ovulación. Registro diario de sangrado, dolor, síntomas, ánimo, energía, flujo cervical, test de ovulación, temperatura basal, notas y días de sexo (con corazón en el calendario). El análisis se recalcula al guardar: el sangrado de días seguidos propone confirmar el inicio de regla, un test positivo o una subida sostenida de temperatura ajustan la ovulación prevista y el flujo clara de huevo marca días fértiles probables. Importación opcional de un archivo de fechas (JSON/CSV/TXT) con vista previa, sin conexión con ninguna cuenta.
 - **Nuevas rutinas:** subida de CSV/TXT con vista previa editable, pegar texto o duplicar el mesociclo y editarlo. Los PDF/XLSX no se interpretan automáticamente en esta versión: se guarda el nombre del archivo y se ofrece pegar el texto o duplicar.
 - **Copia de seguridad:** exportar/importar todos los datos (dieta, entreno, peso y ciclo) en JSON.
 

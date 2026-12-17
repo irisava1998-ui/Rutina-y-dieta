@@ -78,6 +78,13 @@ dialog{border:1px solid var(--line);border-radius:20px;background:var(--card);co
 .calday .dot{width:5px;height:5px;border-radius:50%;background:var(--gold);position:absolute;bottom:4px}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:10px}
 .legend i{width:12px;height:12px;border-radius:50%;display:inline-block;vertical-align:-1px;margin-right:4px}
+.calday.fertileProb{background:#cfe0b8;color:var(--olive);font-weight:800;box-shadow:inset 0 0 0 2px var(--olive)}
+.calday .marks{position:absolute;bottom:1px;left:0;right:0;display:flex;gap:2px;justify-content:center;align-items:center;font-size:9px;line-height:1}
+.calday .marks .dot{position:static;width:5px;height:5px}
+.calday .sexmark{color:#c2183f;font-size:11px}.calday.period .sexmark,.calday.ovul .sexmark{color:#ffd9df}
+.calday .testmark{font-weight:900;color:var(--wine)}
+.analysis li{margin:6px 0}.fieldgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fieldgrid select,.fieldgrid input{width:100%}
+@media(max-width:520px){.fieldgrid{grid-template-columns:1fr 1fr}}
 .stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}.stat b{font-size:22px;display:block}
 .quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quick button{padding:16px 10px;border-radius:18px;flex-direction:column;gap:6px}
 .quick button svg{width:26px;height:26px;color:var(--wine)}
@@ -99,7 +106,11 @@ details summary{cursor:pointer;font-weight:700;padding:6px 0}
 const SEED={"foods": [{"id": "f1", "name": "Leche semidesnatada (ml)", "kcal": 46.0, "p": 3.1, "hc": 4.8, "g": 1.6, "fav": false, "note": ""}, {"id": "f2", "name": "Avena (cruda)", "kcal": 375.0, "p": 14.0, "hc": 59.0, "g": 7.0, "fav": false, "note": ""}, {"id": "f3", "name": "Plátano (pelado)", "kcal": 90.0, "p": 1.1, "hc": 20.0, "g": 0.3, "fav": false, "note": ""}, {"id": "f4", "name": "Proteína de guisante", "kcal": 392.0, "p": 75.0, "hc": 3.2, "g": 8.2, "fav": false, "note": ""}, {"id": "f5", "name": "Tortitas de maíz", "kcal": 368.0, "p": 7.5, "hc": 80.0, "g": 1.8, "fav": false, "note": ""}, {"id": "f6", "name": "Yogur griego light 2%", "kcal": 58.0, "p": 5.5, "hc": 3.9, "g": 2.0, "fav": false, "note": ""}, {"id": "f7", "name": "Frutos rojos", "kcal": 40.0, "p": 0.9, "hc": 5.5, "g": 0.0, "fav": false, "note": ""}, {"id": "f8", "name": "Pasta (cruda)", "kcal": 360.0, "p": 12.5, "hc": 72.0, "g": 1.5, "fav": false, "note": ""}, {"id": "f9", "name": "Arroz (crudo)", "kcal": 360.0, "p": 7.0, "hc": 79.0, "g": 0.7, "fav": false, "note": ""}, {"id": "f10", "name": "Pollo (crudo)", "kcal": 110.0, "p": 23.0, "hc": 0.0, "g": 1.5, "fav": false, "note": ""}, {"id": "f11", "name": "Verduras variadas", "kcal": 25.0, "p": 2.0, "hc": 3.5, "g": 0.3, "fav": false, "note": ""}, {"id": "f12", "name": "Nueces", "kcal": 654.0, "p": 15.0, "hc": 7.0, "g": 65.0, "fav": false, "note": ""}, {"id": "f13", "name": "Yogur + proteínas Mercadona", "kcal": 51.0, "p": 10.0, "hc": 3.1, "g": 0.5, "fav": false, "note": ""}, {"id": "f14", "name": "Chocolate negro 72%", "kcal": 568.0, "p": 10.0, "hc": 32.0, "g": 42.0, "fav": false, "note": ""}, {"id": "f15", "name": "Huevo L", "kcal": 143.0, "p": 12.5, "hc": 0.7, "g": 9.5, "fav": false, "note": ""}, {"id": "f16", "name": "Claras de huevo", "kcal": 50.0, "p": 11.0, "hc": 0.5, "g": 0.5, "fav": false, "note": ""}, {"id": "f17", "name": "Anacardos", "kcal": 553.0, "p": 18.0, "hc": 30.0, "g": 44.0, "fav": false, "note": ""}, {"id": "f18", "name": "Proteína de caseína", "kcal": 359.0, "p": 81.0, "hc": 3.1, "g": 2.7, "fav": false, "note": ""}, {"id": "f19", "name": "Carne picada cerdo+vacuno 10%", "kcal": 213.0, "p": 19.0, "hc": 2.8, "g": 14.0, "fav": false, "note": ""}, {"id": "f20", "name": "Puré de patatas en polvo", "kcal": 64.0, "p": 1.9, "hc": 12.0, "g": 0.8, "fav": false, "note": ""}, {"id": "f21", "name": "Patata (cruda)", "kcal": 77.0, "p": 2.0, "hc": 17.0, "g": 0.1, "fav": false, "note": ""}, {"id": "f22", "name": "Salmón (crudo)", "kcal": 194.0, "p": 20.5, "hc": 0.0, "g": 12.4, "fav": false, "note": ""}, {"id": "f23", "name": "Merluza (cruda)", "kcal": 82.0, "p": 18.0, "hc": 0.5, "g": 1.2, "fav": false, "note": ""}, {"id": "f24", "name": "Crema de arroz", "kcal": 363.0, "p": 7.3, "hc": 82.0, "g": 0.8, "fav": false, "note": ""}, {"id": "f25", "name": "Corn flakes", "kcal": 382.0, "p": 6.2, "hc": 84.0, "g": 1.0, "fav": false, "note": ""}, {"id": "f26", "name": "Bebida de avena", "kcal": 52.0, "p": 0.5, "hc": 6.8, "g": 2.5, "fav": false, "note": ""}, {"id": "f27", "name": "Harina de avena de brownie", "kcal": 382.0, "p": 14.0, "hc": 54.0, "g": 10.0, "fav": false, "note": ""}, {"id": "f28", "name": "Mandarina", "kcal": 53.0, "p": 0.8, "hc": 13.0, "g": 0.3, "fav": false, "note": ""}, {"id": "f29", "name": "Pan sin gluten centeno", "kcal": 253.0, "p": 7.4, "hc": 43.7, "g": 5.8, "fav": false, "note": ""}, {"id": "f30", "name": "Jamón serrano", "kcal": 342.0, "p": 31.0, "hc": 1.0, "g": 24.2, "fav": false, "note": ""}, {"id": "f31", "name": "Ñoquis", "kcal": 128.0, "p": 2.9, "hc": 28.0, "g": 0.5, "fav": false, "note": ""}, {"id": "f32", "name": "Gelatina 0%", "kcal": 1.0, "p": 0.0, "hc": 0.2, "g": 0.0, "fav": false, "note": ""}, {"id": "f33", "name": "Tofu", "kcal": 110.0, "p": 11.1, "hc": 0.9, "g": 6.9, "fav": false, "note": ""}, {"id": "f34", "name": "Atún", "kcal": 144.0, "p": 23.3, "hc": 0.0, "g": 4.9, "fav": false, "note": ""}, {"id": "f35", "name": "Trucha", "kcal": 90.0, "p": 15.7, "hc": 0.0, "g": 3.0, "fav": false, "note": ""}, {"id": "f36", "name": "Tomate triturado natural", "kcal": 25.0, "p": 1.2, "hc": 3.9, "g": 0.2, "fav": false, "note": "Estimado · revisar etiqueta"}, {"id": "f37", "name": "Carne picada de ternera (cruda)", "kcal": 176.0, "p": 20.0, "hc": 0.0, "g": 10.0, "fav": false, "note": "Estimado · revisar etiqueta"}, {"id": "f38", "name": "Carne picada de pavo (cruda)", "kcal": 110.0, "p": 23.0, "hc": 0.0, "g": 1.5, "fav": false, "note": "Estimado · revisar etiqueta"}], "templates": [{"id": "t1", "name": "Avena + ñoquis", "items": [["Pre entreno", "Harina de avena de brownie", 20], ["Pre entreno", "Proteína de guisante", 25], ["Post entreno", "Mandarina", 100], ["Post entreno", "Nueces", 20], ["Merienda", "Anacardos", 15], ["Merienda", "Harina de avena de brownie", 35], ["Merienda", "Leche semidesnatada (ml)", 200], ["Pre cama", "Chocolate negro 72%", 10], ["Desayuno", "Avena (cruda)", 40], ["Desayuno", "Leche semidesnatada (ml)", 100], ["Comida", "Ñoquis", 200], ["Comida", "Leche semidesnatada (ml)", 100], ["Comida", "Pollo (crudo)", 100], ["Comida", "Verduras variadas", 200], ["Comida", "Gelatina 0%", 100], ["Cena", "Huevo L", 120], ["Cena", "Claras de huevo", 60], ["Cena", "Verduras variadas", 150]]}, {"id": "t2", "name": "Avena + arroz", "items": [["Pre entreno", "Harina de avena de brownie", 20], ["Pre entreno", "Proteína de guisante", 25], ["Post entreno", "Mandarina", 100], ["Post entreno", "Nueces", 20], ["Merienda", "Anacardos", 15], ["Merienda", "Harina de avena de brownie", 35], ["Merienda", "Leche semidesnatada (ml)", 200], ["Pre cama", "Chocolate negro 72%", 10], ["Desayuno", "Avena (cruda)", 40], ["Desayuno", "Leche semidesnatada (ml)", 100], ["Comida", "Arroz (crudo)", 55], ["Comida", "Tofu", 200], ["Comida", "Verduras variadas", 200], ["Comida", "Gelatina 0%", 100], ["Cena", "Huevo L", 120], ["Cena", "Claras de huevo", 60], ["Cena", "Verduras variadas", 150]]}, {"id": "t3", "name": "Jamón + ñoquis", "items": [["Pre entreno", "Harina de avena de brownie", 20], ["Pre entreno", "Proteína de guisante", 25], ["Post entreno", "Mandarina", 100], ["Post entreno", "Nueces", 20], ["Merienda", "Anacardos", 15], ["Merienda", "Harina de avena de brownie", 35], ["Merienda", "Leche semidesnatada (ml)", 200], ["Pre cama", "Chocolate negro 72%", 10], ["Desayuno", "Pan sin gluten centeno", 60], ["Desayuno", "Jamón serrano", 50], ["Comida", "Ñoquis", 200], ["Comida", "Leche semidesnatada (ml)", 100], ["Comida", "Pollo (crudo)", 100], ["Comida", "Verduras variadas", 200], ["Comida", "Gelatina 0%", 100], ["Cena", "Huevo L", 60], ["Cena", "Claras de huevo", 60], ["Cena", "Verduras variadas", 150]]}, {"id": "t4", "name": "Jamón + arroz", "items": [["Pre entreno", "Harina de avena de brownie", 20], ["Pre entreno", "Proteína de guisante", 25], ["Post entreno", "Mandarina", 100], ["Post entreno", "Nueces", 20], ["Merienda", "Anacardos", 15], ["Merienda", "Harina de avena de brownie", 35], ["Merienda", "Leche semidesnatada (ml)", 200], ["Pre cama", "Chocolate negro 72%", 10], ["Desayuno", "Pan sin gluten centeno", 60], ["Desayuno", "Jamón serrano", 50], ["Comida", "Arroz (crudo)", 55], ["Comida", "Tofu", 200], ["Comida", "Verduras variadas", 200], ["Comida", "Gelatina 0%", 100], ["Cena", "Huevo L", 60], ["Cena", "Claras de huevo", 60], ["Cena", "Verduras variadas", 150]]}, {"id": "t5", "name": "Día macarrones", "items": [["Pre entreno", "Harina de avena de brownie", 20], ["Pre entreno", "Proteína de guisante", 25], ["Post entreno", "Mandarina", 100], ["Post entreno", "Nueces", 20], ["Merienda", "Anacardos", 15], ["Merienda", "Harina de avena de brownie", 35], ["Merienda", "Leche semidesnatada (ml)", 200], ["Pre cama", "Chocolate negro 72%", 10], ["Desayuno", "Avena (cruda)", 40], ["Desayuno", "Leche semidesnatada (ml)", 100], ["Comida", "Pasta (cruda)", 65], ["Comida", "Tomate triturado natural", 150], ["Comida", "Carne picada de ternera (cruda)", 65], ["Comida", "Carne picada de pavo (cruda)", 65], ["Comida", "Verduras variadas", 200], ["Comida", "Gelatina 0%", 100], ["Cena", "Huevo L", 120], ["Cena", "Claras de huevo", 60], ["Cena", "Verduras variadas", 150]]}], "meso": {"id": "meso11", "name": "Mesociclo 11", "weeks": 12, "archived": false, "days": [{"day": 1, "exercises": [{"name": "Monster Walk con miniband", "presc": ["3x8/8", "3x8/8", "3x10/10", "3x10/10", "3x12/12", "3x12/12"]}, {"name": "Peso muerto piernas rígidas con barra", "presc": ["3x10-12 (1-2)", "3x8-10 (1-2)", "3x6-8 (1-2)", "3x10-12 (0-1)", "3x8-10 (0-1)", "3x6-8 (0-1)"]}, {"name": "Hip Thrust en máquina (2'' pausa arriba)", "presc": ["3x12-14 (1-2)", "3x10-12 (1-2)", "3x8-10 (1-2)", "3x12-14 (0-1)", "3x10-12 (0-1)", "3x8-10 (0-1)"]}, {"name": "Curl femoral sentada", "presc": ["3x14-16 (0-1)", "3x12-14 (0-1)", "3x10-12 (0-1)", "3x14-16 (F)", "3x12-14 (F)", "3x10-12 (F)"]}, {"name": "Abducción en máquina sentada", "presc": ["3x18-20 (0-1)", "3x16-18 (0-1)", "3x14-16 (0-1)", "3x18-20 (F)", "3x16-18 (F)", "3x14-16 (F)"]}, {"name": "Rueda abdominal de rodillas (4'' bajada)", "presc": ["3x RIR 2", "3x RIR 2", "3x RIR 2", "3x RIR 2", "3x RIR 2", "3x RIR 2"]}, {"name": "Rodillas al pecho en fondos", "presc": ["3x RIR 1", "3x RIR 1", "3x RIR 1", "3x RIR 1", "3x RIR 1", "3x RIR 1"]}]}, {"day": 2, "exercises": [{"name": "Press hombro con mancuernas sentada", "presc": ["3x10-12 (1-2)", "3x8-10 (1-2)", "3x6-8 (1-2)", "3x10-12 (0-1)", "3x8-10 (0-1)", "3x6-8 (0-1)"]}, {"name": "Press plano en multipower", "presc": ["3x12-14 (1-2)", "3x10-12 (1-2)", "3x8-10 (1-2)", "3x12-14 (0-1)", "3x10-12 (0-1)", "3x8-10 (0-1)"]}, {"name": "Elevaciones laterales polea baja", "presc": ["3x14-16 (0-1)", "3x12-14 (0-1)", "3x10-12 (0-1)", "3x14-16 (F)", "3x12-14 (F)", "3x10-12 (F)"]}, {"name": "Jalón al pecho (prono y amplio)", "presc": ["3x10-12 (1-2)", "3x8-10 (1-2)", "3x6-8 (1-2)", "3x10-12 (0-1)", "3x8-10 (0-1)", "3x6-8 (0-1)"]}, {"name": "Remo en punta (neutro y estrecho)", "presc": ["3x12-14 (1-2)", "3x10-12 (1-2)", "3x8-10 (1-2)", "3x12-14 (0-1)", "3x10-12 (0-1)", "3x8-10 (0-1)"]}, {"name": "Extensión tríceps barra polea alta", "presc": ["3x16-18 (0-1)", "3x14-16 (0-1)", "3x12-14 (0-1)", "3x16-18 (F)", "3x14-16 (F)", "3x12-14 (F)"]}, {"name": "Curl bíceps martillo alterno mancuernas", "presc": ["3x14-16 (0-1)", "3x12-14 (0-1)", "3x10-12 (0-1)", "3x14-16 (F)", "3x12-14 (F)", "3x10-12 (F)"]}]}, {"day": 3, "exercises": [{"name": "Sentadilla profunda multipower", "presc": ["3x10-12 (2-3)", "3x8-10 (2-3)", "3x6-8 (2-3)", "3x10-12 (1-2)", "3x8-10 (1-2)", "3x6-8 (1-2)"]}, {"name": "Sentadilla búlgara con mancuernas", "presc": ["3x12-14 (1-2)", "3x10-12 (1-2)", "3x8-10 (1-2)", "3x12-14 (0-1)", "3x10-12 (0-1)", "3x8-10 (0-1)"]}, {"name": "Extensión cuádriceps máquina", "presc": ["3x16-18 (0-1)", "3x14-16 (0-1)", "3x12-14 (0-1)", "3x16-18 (F)", "3x14-16 (F)", "3x12-14 (F)"]}, {"name": "Patada glúteo polea baja", "presc": ["3x16-18 (0-1)", "3x14-16 (0-1)", "3x12-14 (0-1)", "3x16-18 (F)", "3x14-16 (F)", "3x12-14 (F)"]}, {"name": "Aducción máquina sentada", "presc": ["3x18-20 (0-1)", "3x16-18 (0-1)", "3x14-16 (0-1)", "3x18-20 (F)", "3x16-18 (F)", "3x14-16 (F)"]}, {"name": "Russian twist con disco", "presc": ["3x20-22 (1-2)", "3x18-20 (1-2)", "3x16-18 (1-2)", "3x20-22 (0-1)", "3x18-20 (0-1)", "3x16-18 (0-1)"]}, {"name": "Crunch oblicuo en máquina", "presc": ["3x20-22 (1-2)", "3x18-20 (1-2)", "3x16-18 (1-2)", "3x20-22 (0-1)", "3x18-20 (0-1)", "3x16-18 (0-1)"]}]}, {"day": 4, "exercises": [{"name": "Remo en punta (prono y abierto)", "presc": ["3x10-12 (1-2)", "3x8-10 (1-2)", "3x6-8 (1-2)", "3x10-12 (0-1)", "3x8-10 (0-1)", "3x6-8 (0-1)"]}, {"name": "Jalón al pecho (neutro y estrecho)", "presc": ["3x12-14 (1-2)", "3x10-12 (1-2)", "3x8-10 (1-2)", "3x12-14 (0-1)", "3x10-12 (0-1)", "3x8-10 (0-1)"]}, {"name": "Pull over barra polea alta", "presc": ["3x16-18 (0-1)", "3x14-16 (0-1)", "3x12-14 (0-1)", "3x16-18 (F)", "3x14-16 (F)", "3x12-14 (F)"]}, {"name": "Elevaciones frontales con mancuernas", "presc": ["3x12-14 (1-2)", "3x10-12 (1-2)", "3x8-10 (1-2)", "3x12-14 (0-1)", "3x10-12 (0-1)", "3x8-10 (0-1)"]}, {"name": "Elevaciones laterales máquina", "presc": ["3x14-16 (0-1)", "3x12-14 (0-1)", "3x10-12 (0-1)", "3x14-16 (F)", "3x12-14 (F)", "3x10-12 (F)"]}, {"name": "Ext. tríceps katana cuerda polea baja", "presc": ["3x16-18 (0-1)", "3x14-16 (0-1)", "3x12-14 (0-1)", "3x16-18 (F)", "3x14-16 (F)", "3x12-14 (F)"]}, {"name": "Curl bíceps scott barra Z", "presc": ["3x14-16 (0-1)", "3x12-14 (0-1)", "3x10-12 (0-1)", "3x14-16 (F)", "3x12-14 (F)", "3x10-12 (F)"]}]}, {"day": 5, "exercises": [{"name": "Abducción en máquina sentada", "presc": ["3x16-18 (1-2)", "3x14-16 (1-2)", "3x12-14 (1-2)", "3x16-18 (0-1)", "3x14-16 (0-1)", "3x12-14 (0-1)"]}, {"name": "Hip thrust con barra", "presc": ["3x10-12 (1-2)", "3x8-10 (1-2)", "3x6-8 (1-2)", "3x10-12 (0-1)", "3x8-10 (0-1)", "3x6-8 (0-1)"]}, {"name": "Prensa inclinada (pies altos)", "presc": ["3x12-14 (1-2)", "3x10-12 (1-2)", "3x8-10 (1-2)", "3x12-14 (0-1)", "3x10-12 (0-1)", "3x8-10 (0-1)"]}, {"name": "Curl femoral tumbada", "presc": ["3x14-16 (0-1)", "3x12-14 (0-1)", "3x10-12 (0-1)", "3x14-16 (F)", "3x12-14 (F)", "3x10-12 (F)"]}, {"name": "Hiperextensiones glúteo", "presc": ["3x20-22 (1-2)", "3x18-20 (1-2)", "3x16-18 (1-2)", "3x20-22 (0-1)", "3x18-20 (0-1)", "3x16-18 (0-1)"]}, {"name": "Rueda abdominal de rodillas (4'' bajada)", "presc": ["3x RIR 2", "3x RIR 2", "3x RIR 2", "3x RIR 2", "3x RIR 2", "3x RIR 2"]}, {"name": "Rodillas al pecho en fondos", "presc": ["3x RIR 1", "3x RIR 1", "3x RIR 1", "3x RIR 1", "3x RIR 1", "3x RIR 1"]}]}]}};
 const KEY="dietaEntreno.v1";
 const MEALS=["Pre entreno","Post entreno","Desayuno","Comida","Merienda","Cena","Pre cama"];
-const SYMPTOMS=["Dolor","Hinchazón","Cansancio","Dolor de cabeza","Acné","Flujo","Pecho sensible","Antojos"];
+const SYMPTOMS=["Hinchazón","Cansancio","Acné","Antojos","Náuseas","Retención de líquidos","Sensibilidad"];
+const PAINS=["Cólicos","Pecho","Cabeza","Espalda"];
+const BLEED=[["","Sin registrar"],["ninguno","Ninguno"],["manchado","Manchado"],["ligero","Ligero"],["medio","Medio"],["abundante","Abundante"]];
+const ENERGIES=["","Alta","Normal","Baja","Muy baja"];
+const CERVICAL=[["","Sin registrar"],["seco","Seco"],["pegajoso","Pegajoso"],["cremoso","Cremoso"],["clara","Clara de huevo"]];
 const MOODS=["Muy bien","Bien","Normal","Irritable","Triste","Ansiosa"];
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -128,10 +139,27 @@ function seedState(){return{v:1,goals:{kcal:1660,p:115,hc:155,g:62},foods:JSON.p
 function migrate(){let changed=false;
  if(!S.weight){S.weight={goal:null,logs:[]};changed=true}
  if(!S.cycle){S.cycle={cycleLen:28,periodLen:5,starts:[],days:{}};changed=true}
- S.cycle.starts=[...new Set(S.cycle.starts||[])].sort();S.cycle.days=S.cycle.days||{};
+ S.cycle.starts=[...new Set(S.cycle.starts||[])].sort();S.cycle.days=S.cycle.days||{};S.cycle.dismissedStarts=S.cycle.dismissedStarts||[];
+ for(const d of Object.values(S.cycle.days))normalizeDayLog(d);
  for(const list of Object.values(S.entries||{}))for(const e of list)if(e.eaten===undefined){e.eaten=true;changed=true}
  if(S.trainPos===undefined){S.trainPos=null;changed=true}
  if(changed)save()}
+function normalizeDayLog(log){log.symptoms=log.symptoms||[];log.pains=log.pains||[];log.mood=log.mood||"";log.note=log.note||"";
+ log.bleed=log.bleed||"";log.painIntensity=log.painIntensity||"";log.energy=log.energy||"";log.cervical=log.cervical||"";
+ log.ovTest=log.ovTest||"";log.bbt=log.bbt??"";log.sex=!!log.sex;log.sexProtected=log.sexProtected||"";log.sexNote=log.sexNote||"";return log}
+function dayLogOf(date,create=false){if(create&&!S.cycle.days[date])S.cycle.days[date]={};const log=S.cycle.days[date];return log?normalizeDayLog(log):normalizeDayLog({})}
+function hasDayData(log){return !!(log&&(log.symptoms?.length||log.pains?.length||log.mood||log.note||log.bleed||log.energy||log.cervical||log.ovTest||log.bbt!==""&&log.bbt!=null||log.sex||log.sexNote))}
+function daySummaryText(date){const l=dayLogOf(date),parts=[];
+ if(l.bleed&&l.bleed!=="ninguno")parts.push("Sangrado "+l.bleed);
+ if(l.pains.length)parts.push("Dolor: "+l.pains.join(", ").toLowerCase()+(l.painIntensity?" ("+l.painIntensity.toLowerCase()+")":""));
+ if(l.symptoms.length)parts.push(l.symptoms.join(", "));
+ if(l.mood)parts.push("Ánimo "+l.mood.toLowerCase());
+ if(l.energy)parts.push("Energía "+l.energy.toLowerCase());
+ if(l.cervical)parts.push("Flujo "+(l.cervical==="clara"?"clara de huevo":l.cervical));
+ if(l.ovTest)parts.push("Test ovulación "+l.ovTest);
+ if(l.bbt!==""&&l.bbt!=null)parts.push(fmt(num(l.bbt),2)+" °C");
+ if(l.sex)parts.push("Sexo"+(l.sexProtected?" "+l.sexProtected:""));
+ return parts.join(" · ")}
 function load(){try{const raw=localStorage.getItem(KEY);S=raw?JSON.parse(raw):seedState();if(!S||S.v!==1)S=seedState()}catch(e){S=seedState()}migrate()}
 function save(){localStorage.setItem(KEY,JSON.stringify(S))}
 let ui={view:"home",date:iso(),hist:7,week:1,day:1,progEx:"",manageDay:1,calOffset:0,healthDay:iso()};
@@ -168,18 +196,82 @@ function cycleLenAvg(){const st=S.cycle.starts;if(st.length>=2){const diffs=[];f
 function cycleAnchor(date){const st=S.cycle.starts;if(!st.length)return null;const C=cycleLenAvg();
  let base=st[st.length-1];for(const s of st)if(s<=date)base=s;
  const k=Math.floor(diffDays(date,base)/C);return{start:addDays(base,k*C),C,actual:st.includes(addDays(base,k*C))}}
+function bbtOvulation(start,C){const temps=Object.entries(S.cycle.days).filter(([,l])=>l&&l.bbt!==""&&l.bbt!=null&&num(l.bbt)>30)
+ .map(([date,l])=>({date,t:num(l.bbt)})).sort((a,b)=>a.date.localeCompare(b.date));
+ const byDate=Object.fromEntries(temps.map(x=>[x.date,x.t]));
+ for(const x of temps){const d=x.date;if(d<=start||d>=addDays(start,C))continue;
+  const prev=temps.filter(y=>y.date<d).slice(-6);if(prev.length<6)continue;
+  if(diffDays(d,prev[0].date)>12)continue;
+  const base=prev.reduce((a,y)=>a+y.t,0)/prev.length;
+  const next=[d,addDays(d,1),addDays(d,2)].map(z=>byDate[z]);
+  if(next.every(t=>t!=null&&t>=base+0.2))return{ovulation:addDays(d,-1),riseStart:d,base}}
+ return null}
+function cycleAdjustment(start,C){const baseOvulation=addDays(start,C-15),end=addDays(start,C);
+ const logs=Object.entries(S.cycle.days).filter(([d])=>d>=start&&d<end).sort((a,b)=>a[0].localeCompare(b[0]));
+ const posTests=logs.filter(([,l])=>l.ovTest==="positivo").map(([d])=>d);
+ const egg=logs.filter(([,l])=>l.cervical==="clara").map(([d])=>d);
+ const bbt=bbtOvulation(start,C);
+ let ovulation=baseOvulation,source="media de tus ciclos",reasons=[];
+ if(posTests.length){ovulation=addDays(posTests[0],1);source="test de ovulación positivo";
+  reasons.push(`Test de ovulación positivo el ${fmtShort(posTests[0])}: ovulación ajustada al ${fmtShort(ovulation)} (el positivo suele precederla unas 24 h).`)}
+ else if(bbt){ovulation=bbt.ovulation;source="temperatura basal";
+  reasons.push(`Subida sostenida de temperatura basal desde el ${fmtShort(bbt.riseStart)}: ovulación probable el ${fmtShort(ovulation)}.`)}
+ if(egg.length)reasons.push(`Flujo clara de huevo el ${egg.map(fmtShort).join(", ")}: días fértiles probables.`);
+ let fertileStart=addDays(ovulation,-5),fertileEnd=addDays(ovulation,1);
+ if(egg.length){if(egg[0]<fertileStart)fertileStart=egg[0];if(egg[egg.length-1]>fertileEnd)fertileEnd=egg[egg.length-1]}
+ return{baseOvulation,ovulation,fertileStart,fertileEnd,source,reasons,posTests,egg,bbt}}
 function cycleInfo(date=iso()){const st=S.cycle.starts;if(!st.length)return null;const C=cycleLenAvg(),P=S.cycle.periodLen||5;
  const last=[...st].reverse().find(s=>s<=date)||st[0];
- const nextPeriod=addDays(last,C);const ovulation=addDays(last,C-15);
+ const adj=cycleAdjustment(last,C);
+ const nextPeriod=addDays(last,C);const ovulation=adj.ovulation;
  const dayOfCycle=diffDays(date,last)+1;
  let phase;if(dayOfCycle>=1&&dayOfCycle<=P)phase="Menstrual";else if(date>=addDays(ovulation,-1)&&date<=addDays(ovulation,1))phase="Ovulación";else if(date<ovulation)phase="Folicular";else phase="Lútea";
- return{last,nextPeriod,ovulation,fertileStart:addDays(ovulation,-5),fertileEnd:addDays(ovulation,1),dayOfCycle,phase,C,P,
+ return{last,nextPeriod,ovulation,baseOvulation:adj.baseOvulation,fertileStart:adj.fertileStart,fertileEnd:adj.fertileEnd,dayOfCycle,phase,C,P,adj,
   toPeriod:diffDays(nextPeriod,date),toOvulation:diffDays(ovulation,date)}}
-function cycleDayClass(date){const a=cycleAnchor(date);if(!a)return"";const P=S.cycle.periodLen||5;
- const ov=addDays(a.start,a.C-15);
+function cycleDayClass(date){const log=S.cycle.days[date];
+ const a=cycleAnchor(date);if(!a)return log?.cervical==="clara"?"fertileProb":"";const P=S.cycle.periodLen||5;
+ const adj=cycleAdjustment(a.start,a.C),ov=adj.ovulation;
  if(diffDays(date,a.start)>=0&&diffDays(date,a.start)<P)return a.actual?"period":"periodPred";
  if(date===ov)return"ovul";
- if(date>=addDays(ov,-5)&&date<=addDays(ov,1))return"fertile";return""}
+ if(log?.cervical==="clara")return"fertileProb";
+ if(date>=adj.fertileStart&&date<=adj.fertileEnd)return"fertile";return""}
+function bleedingClusters(overrideDate,overrideLog){const map={...S.cycle.days};if(overrideDate)map[overrideDate]=overrideLog;
+ const dates=Object.entries(map).filter(([,l])=>["ligero","medio","abundante"].includes(l?.bleed)).map(([d])=>d).sort();
+ const clusters=[];for(const d of dates){const last=clusters[clusters.length-1];
+  if(last&&diffDays(d,last.end)<=2){last.end=d;last.days.push(d)}else clusters.push({start:d,end:d,days:[d]})}
+ return clusters}
+function periodProposals(overrideDate,overrideLog){const P=S.cycle.periodLen||5,dismissed=S.cycle.dismissedStarts||[];
+ return bleedingClusters(overrideDate,overrideLog).filter(cl=>cl.days.length>=2&&!dismissed.includes(cl.start)&&
+  !S.cycle.starts.some(st=>cl.start<=addDays(st,P-1)&&cl.end>=st))}
+function sexSummary(){const ci=cycleInfo();const all=Object.entries(S.cycle.days).filter(([,l])=>l.sex).map(([d])=>d).sort();
+ if(!ci)return{total:all.length,cycle:0,fertile:0,dates:all};
+ const inCycle=all.filter(d=>d>=ci.last&&d<ci.nextPeriod);
+ return{total:all.length,cycle:inCycle.length,fertile:inCycle.filter(d=>d>=ci.fertileStart&&d<=ci.fertileEnd).length,dates:inCycle}}
+function phaseOfDate(date){const a=cycleAnchor(date);if(!a)return"Sin ciclo";const P=S.cycle.periodLen||5;
+ const adj=cycleAdjustment(a.start,a.C),next=addDays(a.start,a.C);
+ if(diffDays(date,a.start)>=0&&diffDays(date,a.start)<P)return"Menstrual";
+ if(diffDays(next,date)>=1&&diffDays(next,date)<=5)return"Premenstrual";
+ if(date>=addDays(adj.ovulation,-1)&&date<=addDays(adj.ovulation,1))return"Ovulación";
+ if(date>=adj.fertileStart&&date<=adj.fertileEnd)return"Fértil";
+ return date<adj.ovulation?"Folicular":"Lútea"}
+function symptomPatterns(){const byPhase={};
+ for(const[date,l]of Object.entries(S.cycle.days)){const items=[...(l.symptoms||[]),...(l.pains||[]).map(x=>"Dolor "+x.toLowerCase())];
+  if(l.mood)items.push("Ánimo "+l.mood.toLowerCase());if(l.energy)items.push("Energía "+l.energy.toLowerCase());
+  if(!items.length)continue;const ph=phaseOfDate(date);byPhase[ph]??={};
+  for(const it of items)byPhase[ph][it]=(byPhase[ph][it]||0)+1}
+ return Object.entries(byPhase).map(([phase,counts])=>({phase,items:Object.entries(counts).filter(([,n])=>n>=2).sort((a,b)=>b[1]-a[1])}))
+  .filter(x=>x.items.length)}
+function cycleAnalysisHtml(){const ci=cycleInfo(),sex=sexSummary(),patterns=symptomPatterns(),props=periodProposals();
+ let items=[];
+ if(ci){items.push(`Estás en el <strong>día ${ci.dayOfCycle}</strong> del ciclo, fase <strong>${ci.phase.toLowerCase()}</strong>. Próxima regla prevista el <strong>${fmtShort(ci.nextPeriod)}</strong> (${countdown(ci.toPeriod)}); ovulación prevista el <strong>${fmtShort(ci.ovulation)}</strong> (${countdown(ci.toOvulation)}), calculada por ${ci.adj.source}.`);
+  if(ci.ovulation!==ci.baseOvulation)items.push(`La ovulación se ha movido desde el ${fmtShort(ci.baseOvulation)} (media de ciclos) al ${fmtShort(ci.ovulation)} por tus registros.`);
+  items.push(...ci.adj.reasons)}
+ else items.push("Registra el primer día de tu última regla o dos días seguidos de sangrado para empezar las predicciones.");
+ for(const cl of props)items.push(`Sangrado registrado desde el ${fmtShort(cl.start)} (${cl.days.length} días): puede ser un inicio de regla pendiente de confirmar.`);
+ if(sex.cycle)items.push(`Sexo registrado este ciclo: <strong>${sex.cycle} ${sex.cycle===1?"día":"días"}</strong>${sex.fertile?`, ${sex.fertile} dentro de la ventana fértil prevista`:", ninguno dentro de la ventana fértil prevista"}.`);
+ for(const p of patterns)items.push(`En fase ${p.phase.toLowerCase()} se repiten: ${p.items.map(([n,c])=>`${esc(n)} (${c})`).join(", ")}.`);
+ return`<div class="analysis"><h3>Análisis</h3><ul>${items.map(x=>`<li>${x}</li>`).join("")}</ul>
+ <p class="mut small">El análisis se recalcula al guardar síntomas, tests, temperatura o sangrado. Son estimaciones a partir de tus registros: no es un diagnóstico ni un método anticonceptivo.</p></div>`}
 function countdown(n){if(n===0)return"hoy";if(n===1)return"mañana";if(n>1)return"en "+n+" días";return"hace "+Math.abs(n)+" días"}
 function macroBars(t,label=""){const g=S.goals;const bar=(l,val,goal,unit,cls)=>`<div class="row spread"><span><strong>${l}</strong></span><span>${fmt(val)} / ${fmt(goal)} ${unit} · quedan ${fmt(Math.max(0,goal-val))}</span></div><div class="bar ${cls}"><i style="width:${goal?Math.min(100,val/goal*100):0}%"></i></div>`;
 return bar("Proteína",t.p,g.p,"g","p")+bar("Hidratos",t.hc,g.hc,"g","hc")+bar("Grasa",t.g,g.g,"g","g")}
@@ -217,7 +309,10 @@ ${ns?`<p style="font-size:20px;margin:10px 0 4px"><strong>${esc(m.name)} · Sema
 <div class="card" style="margin:0"><div class="row spread"><h2 style="margin:0">Peso</h2>${icon("scale")}</div><div style="margin-top:10px">${weightMini()}</div>
 <button class="smallb" data-act="go" data-view="health" style="margin-top:10px">Registrar peso</button></div>
 <div class="card" style="margin:0"><div class="row spread"><h2 style="margin:0">Ciclo</h2>${icon("moon")}</div><div style="margin-top:10px">${cycleSummary()}</div>
-<button class="smallb" data-act="go" data-view="health" style="margin-top:10px">Ver calendario</button></div></div>
+${daySummaryText(iso())?`<p class="small" style="margin-top:10px"><strong>Hoy:</strong> ${esc(daySummaryText(iso()))}</p>`:'<p class="mut small" style="margin-top:10px">Hoy aún no has registrado síntomas.</p>'}
+<div class="row" style="margin-top:10px"><button class="smallb terra" data-act="go-health-today">Registrar síntomas</button>
+<button class="smallb" data-act="sex-today">${dayLogOf(iso()).sex?"♥ Sexo hoy ✓":"♡ Marcar sexo hoy"}</button>
+<button class="smallb" data-act="go" data-view="health">Calendario</button></div></div></div>
 <div class="card" style="margin-top:14px"><h2>Tu semana</h2><div class="grid2"><div class="stat"><b>${ws.done}/${ws.total}</b><span class="mut">sesiones${ns?" de la semana "+ns.week:""}</span></div>
 <div class="stat"><b>${dietDays}/7</b><span class="mut">días de dieta registrados</span></div></div></div>
 <div class="card"><h2>Accesos rápidos</h2><div class="quick">
@@ -345,15 +440,17 @@ function calendarHtml(){const base=new Date();base.setDate(1);base.setMonth(base
  const lead=(first.getDay()+6)%7;let cells=["L","M","X","J","V","S","D"].map(d=>`<div class="dow">${d}</div>`).join("");
  for(let i=0;i<lead;i++)cells+="<div></div>";
  for(let d=1;d<=daysIn;d++){const date=iso(new Date(y,mo,d));const cls=cycleDayClass(date);const log=S.cycle.days[date];
- cells+=`<button class="calday ${cls} ${date===iso()?"today":""}" data-act="cal-day" data-date="${date}" aria-label="${date}">${d}${log&&(log.symptoms?.length||log.mood||log.note)?'<span class="dot"></span>':""}</button>`}
+ const marks=log?`<span class="marks">${log.sex?'<span class="sexmark">♥</span>':""}${log.ovTest==="positivo"?'<span class="testmark">+</span>':""}${log.cervical==="clara"?'<span>~</span>':""}${hasDayData(log)?'<span class="dot"></span>':""}</span>`:"";
+ cells+=`<button class="calday ${cls} ${date===iso()?"today":""}" data-act="cal-day" data-date="${date}" aria-label="${date}">${d}${marks}</button>`}
  return`<div class="row spread"><button class="smallb" data-act="cal-move" data-n="-1">‹</button>
  <strong style="text-transform:capitalize">${base.toLocaleDateString("es-ES",{month:"long",year:"numeric"})}</strong>
  <button class="smallb" data-act="cal-move" data-n="1">›</button></div>
  <div class="cal" style="margin-top:10px">${cells}</div>
  <div class="legend"><span><i style="background:#8a2b3a"></i>Regla registrada</span><span><i style="background:#f3cfd3"></i>Regla prevista</span>
- <span><i style="background:#e6ecd7"></i>Ventana fértil</span><span><i style="background:#5d6636"></i>Ovulación prevista</span></div>`}
+ <span><i style="background:#e6ecd7"></i>Ventana fértil</span><span><i style="background:#5d6636"></i>Ovulación prevista</span>
+ <span><span style="color:#c2183f">♥</span> Sexo</span><span><strong>+</strong> Test positivo</span><span><strong>~</strong> Clara de huevo</span><span><i style="background:var(--gold)"></i>Registro del día</span></div>`}
 function renderHealth(){const logs=weightLogs(),last=logs[logs.length-1],c7=weightChange(7),c30=weightChange(30);
-const ci=cycleInfo(),day=ui.healthDay,dayLog=S.cycle.days[day]||{symptoms:[],mood:"",note:""};
+const ci=cycleInfo(),day=ui.healthDay,dayLog=dayLogOf(day),sexSum=sexSummary();
 const starts=[...S.cycle.starts].reverse();
 const histRows=starts.map((s,i)=>{const prev=starts[i+1];return`<tr><td>${fmtShort(s)} ${s.slice(0,4)}</td><td>${prev?diffDays(s,prev)+" días":"—"}</td>
 <td><button class="smallb danger" data-act="del-period" data-date="${s}">Borrar</button></td></tr>`}).join("");
@@ -379,6 +476,10 @@ ${ci?`<div style="margin-top:12px">${cycleSummary()}</div>
 <div class="stat"><b>${ci.C} días</b><span class="mut">Duración media del ciclo · regla ${ci.P} días</span></div></div>`
 :'<p class="mut">Aún no hay datos: indica el primer día de tu última regla y la duración habitual para ver predicciones.</p>'}
 <div style="margin-top:14px">${calendarHtml()}</div>
+<p class="mut small">Toca un día del calendario para registrar o editar síntomas y sexo de esa fecha.</p>
+${cycleAnalysisHtml()}
+<div class="grid2"><div class="stat"><b>${sexSum.cycle}</b><span class="mut">días de sexo este ciclo</span></div>
+<div class="stat"><b>${sexSum.fertile}</b><span class="mut">en ventana fértil prevista</span></div></div>
 <div class="notice small">Las predicciones son estimativas a partir de tus registros: no son un método anticonceptivo ni un diagnóstico médico.</div>
 <h3>Registrar regla</h3>
 <div class="grid2"><div><label>Primer día de la regla</label><input type="date" id="periodStart" value="${iso()}" style="width:100%"></div>
@@ -393,12 +494,30 @@ ${ci?`<div style="margin-top:12px">${cycleSummary()}</div>
 <label class="btn">Elegir archivo de Flo<input type="file" id="floFile" accept=".json,.csv,.txt,application/json,text/plain,text/csv" hidden></label>
 ${starts.length?`<h3>Historial de ciclos</h3><table><tr><th>Inicio de regla</th><th>Duración ciclo</th><th></th></tr>${histRows}</table>`:""}
 </div>
-<div class="card"><h2>Cómo estás · <span style="text-transform:capitalize">${fmtShort(day)}</span></h2>
+<div class="card" id="dayLogCard"><h2>Registro del día · <span style="text-transform:capitalize">${fmtShort(day)}</span></h2>
 <label>Día</label><input type="date" id="healthDate" value="${day}">
-<h3>Síntomas</h3><div class="chips">${SYMPTOMS.map(s=>`<button class="chip ${dayLog.symptoms?.includes(s)?"sel":""}" data-act="symptom" data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>
-<h3>Estado de ánimo</h3><div class="chips">${MOODS.map(mo=>`<button class="chip ${dayLog.mood===mo?"sel":""}" data-act="mood" data-s="${esc(mo)}">${esc(mo)}</button>`).join("")}</div>
-<label style="margin-top:14px">Nota</label><textarea id="dayNote" style="min-height:80px" placeholder="Nota del día…">${esc(dayLog.note||"")}</textarea>
-<button class="primary" data-act="save-daylog" style="margin-top:10px">Guardar día</button></div>
+${daySummaryText(day)?`<div class="notice small"><strong>Resumen:</strong> ${esc(daySummaryText(day))}${dayLog.note?`<br>${esc(dayLog.note)}`:""}</div>`:'<p class="mut small">Sin registro este día todavía.</p>'}
+<div class="fieldgrid" style="margin-top:12px">
+<div><label>Sangrado / flujo</label><select id="dlBleed">${BLEED.map(([v,l])=>`<option value="${v}" ${dayLog.bleed===v?"selected":""}>${l}</option>`).join("")}</select></div>
+<div><label>Flujo cervical</label><select id="dlCervical">${CERVICAL.map(([v,l])=>`<option value="${v}" ${dayLog.cervical===v?"selected":""}>${l}</option>`).join("")}</select></div>
+<div><label>Test de ovulación</label><select id="dlOvTest">${[["","Sin test"],["negativo","Negativo"],["positivo","Positivo"]].map(([v,l])=>`<option value="${v}" ${dayLog.ovTest===v?"selected":""}>${l}</option>`).join("")}</select></div>
+<div><label>Temperatura basal (°C)</label><input type="number" id="dlBbt" step="0.01" min="34" max="40" placeholder="36,50" value="${dayLog.bbt}"></div>
+<div><label>Energía</label><select id="dlEnergy">${ENERGIES.map(v=>`<option value="${v}" ${dayLog.energy===v?"selected":""}>${v||"Sin registrar"}</option>`).join("")}</select></div>
+<div><label>Intensidad del dolor</label><select id="dlPainInt">${["","Leve","Moderado","Fuerte"].map(v=>`<option value="${v}" ${dayLog.painIntensity===v?"selected":""}>${v||"Sin registrar"}</option>`).join("")}</select></div>
+</div>
+<h3>Dolor</h3><div class="chips">${PAINS.map(s=>`<button class="chip ${dayLog.pains.includes(s)?"sel":""}" data-chip="pains" data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>
+<h3>Síntomas</h3><div class="chips">${[...new Set([...SYMPTOMS,...dayLog.symptoms])].map(s=>`<button class="chip ${dayLog.symptoms.includes(s)?"sel":""}" data-chip="symptoms" data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>
+<h3>Estado de ánimo</h3><div class="chips">${MOODS.map(mo=>`<button class="chip ${dayLog.mood===mo?"sel":""}" data-chip="mood" data-s="${esc(mo)}">${esc(mo)}</button>`).join("")}</div>
+<h3>Sexo</h3>
+<label class="row" style="font-size:16px;color:var(--ink)"><input type="checkbox" id="dlSex" ${dayLog.sex?"checked":""} style="width:24px;height:24px;accent-color:#c2183f"> <span style="color:#c2183f">♥</span> Hubo sexo este día</label>
+<div class="fieldgrid" style="margin-top:10px">
+<div><label>Protección (opcional)</label><select id="dlSexProt">${[["","Sin especificar"],["protegido","Protegido"],["no protegido","No protegido"]].map(([v,l])=>`<option value="${v}" ${dayLog.sexProtected===v?"selected":""}>${l}</option>`).join("")}</select></div>
+<div><label>Nota de sexo (opcional)</label><input id="dlSexNote" value="${esc(dayLog.sexNote)}" placeholder="Nota…"></div>
+</div>
+<label style="margin-top:14px">Nota del día</label><textarea id="dayNote" style="min-height:80px" placeholder="Nota del día…">${esc(dayLog.note||"")}</textarea>
+<div class="row" style="margin-top:10px"><button class="primary" data-act="save-daylog">Guardar y actualizar análisis</button>
+${hasDayData(dayLog)?'<button class="danger" data-act="delete-daylog">Borrar registro del día</button>':""}</div>
+<p class="mut small">Si marcas sangrado ligero/medio/abundante dos días seguidos, te propondré confirmar ese inicio de regla y recalcularé las predicciones. Un test positivo o una subida sostenida de temperatura ajustan la ovulación prevista.</p></div>
 <div class="card"><h2>Copia de datos</h2><div class="chips"><button data-act="export">Exportar JSON</button>
 <label class="btn">Importar JSON<input type="file" accept="application/json,.json" data-import hidden></label></div>
 <p class="mut small">La copia incluye dieta, entreno, peso y ciclo.</p></div>`}
@@ -530,6 +649,8 @@ catch(e){alert("Ese archivo no es una copia válida de Dieta y entreno.")}})}
 document.addEventListener("click",e=>{const nav=e.target.closest("[data-nav]");if(nav){ui.view=nav.dataset.nav;render();window.scrollTo(0,0);return}
 const b=e.target.closest("[data-act]");if(!b)return;const act=b.dataset.act;
 if(act==="go"){ui.view=b.dataset.view;render();window.scrollTo(0,0)}
+else if(act==="go-health-today"){ui.healthDay=iso();ui.view="health";render();setTimeout(()=>$("#dayLogCard")?.scrollIntoView({behavior:"smooth"}),50)}
+else if(act==="sex-today"){const log=dayLogOf(iso(),true);log.sex=!log.sex;if(!log.sex){log.sexProtected="";log.sexNote=""}S.cycle.days[iso()]=log;save();render()}
 else if(act==="close")closeDlg();
 else if(act==="templates")templatesDlg();
 else if(act==="quick-add"){ui.view="diet";ui.date=iso();render();foodPicker("Comida")}
@@ -600,17 +721,30 @@ else if(act==="save-cycle-cfg"){S.cycle.cycleLen=Math.min(60,Math.max(15,num($("
 S.cycle.periodLen=Math.min(14,Math.max(1,num($("#perLen").value)||5));save();render()}
 else if(act==="cal-move"){ui.calOffset+=+b.dataset.n;render()}
 else if(act==="cal-day"){ui.healthDay=b.dataset.date;render();
-setTimeout(()=>$("#healthDate")?.scrollIntoView({behavior:"smooth",block:"center"}),50)}
+setTimeout(()=>$("#dayLogCard")?.scrollIntoView({behavior:"smooth",block:"start"}),50)}
 else if(act==="confirm-flo"){S.cycle.starts=[...new Set([...S.cycle.starts,...pendingFlo])].sort();pendingFlo=[];save();closeDlg();render();
 alert("Fechas de Flo importadas. Las predicciones se han recalculado.")}
-else if(act==="symptom"||act==="mood"){const day=ui.healthDay;const log=S.cycle.days[day]??={symptoms:[],mood:"",note:""};
-if(act==="symptom"){log.symptoms=log.symptoms||[];const i=log.symptoms.indexOf(b.dataset.s);
-if(i>=0)log.symptoms.splice(i,1);else log.symptoms.push(b.dataset.s)}
-else log.mood=log.mood===b.dataset.s?"":b.dataset.s;
-S.cycle.days[day]=log;save();render()}
-else if(act==="save-daylog"){const day=ui.healthDay;const log=S.cycle.days[day]??={symptoms:[],mood:"",note:""};
-log.note=$("#dayNote").value;S.cycle.days[day]=log;save();render();alert("Día guardado.")}
+else if(act==="save-daylog"){const day=ui.healthDay;
+const log=normalizeDayLog({bleed:$("#dlBleed").value,cervical:$("#dlCervical").value,ovTest:$("#dlOvTest").value,
+ bbt:$("#dlBbt").value===""?"":num($("#dlBbt").value),energy:$("#dlEnergy").value,painIntensity:$("#dlPainInt").value,
+ pains:$$('[data-chip="pains"].sel').map(x=>x.dataset.s),symptoms:$$('[data-chip="symptoms"].sel').map(x=>x.dataset.s),
+ mood:$('[data-chip="mood"].sel')?.dataset.s||"",sex:$("#dlSex").checked,
+ sexProtected:$("#dlSex").checked?$("#dlSexProt").value:"",sexNote:$("#dlSex").checked?$("#dlSexNote").value.trim():"",
+ note:$("#dayNote").value.trim()});
+const props=periodProposals(day,log);let added=[];
+for(const cl of props){
+ if(confirm(`Has registrado sangrado desde el ${fmtDate(cl.start)} (${cl.days.length} días seguidos). ¿Lo guardo como inicio de regla? Las predicciones de próxima regla y ovulación se recalcularán.`)){
+  if(!S.cycle.starts.includes(cl.start))S.cycle.starts.push(cl.start);added.push(cl.start)}
+ else{S.cycle.dismissedStarts=[...new Set([...(S.cycle.dismissedStarts||[]),cl.start])]}}
+S.cycle.starts.sort();S.cycle.days[day]=log;save();render();
+alert(added.length?`Día guardado. Inicio de regla confirmado (${added.map(fmtShort).join(", ")}) y predicciones recalculadas.`:"Día guardado. Análisis actualizado.")}
+else if(act==="delete-daylog"){if(confirm("¿Borrar síntomas, sexo y notas de este día? Los inicios de regla del historial no se borran.")){
+ delete S.cycle.days[ui.healthDay];save();render()}}
 });
+document.addEventListener("click",e=>{const chip=e.target.closest("[data-chip]");if(!chip)return;
+ if(chip.dataset.chip==="mood"){const was=chip.classList.contains("sel");
+  $$('[data-chip="mood"]').forEach(x=>x.classList.remove("sel"));if(!was)chip.classList.add("sel")}
+ else chip.classList.toggle("sel")});
 const initNs=nextSession();if(initNs){ui.week=initNs.week;ui.day=initNs.day}
 render();
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
